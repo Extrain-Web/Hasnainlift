@@ -47,13 +47,16 @@ export default {
             ),
         ]),
         section("hero", "Hero (top banner)", [
-            image("home.hero.image", "Background image", img("photo-1772721559246-286e6d986d73", 2000)),
+            image("home.hero.image", "Background image", img("photo-1585061743429-433d817a614a", 2400)),
             select("home.hero.shade", "Photo brightness", [
                 { value: "light", label: "Bright (photo clearly visible)" },
                 { value: "medium", label: "Medium" },
                 { value: "dark", label: "Dark" },
             ], "light", "Choose a darker setting if the text is hard to read on your own photo."),
-            text("home.hero.imageAlt", "Image description (for accessibility)", "City skyline with modern high-rise buildings"),
+            select("home.hero.mobileFocus", "Part of the photo shown on phones", [
+                { value: "left", label: "Left" }, { value: "center", label: "Middle" }, { value: "right", label: "Right" },
+            ], "left"),
+            text("home.hero.imageAlt", "Image description (for accessibility)", "Two golden lift doors in a luxury lobby"),
             video("home.hero.video", "Background video (optional)", "", "Upload an .mp4 or paste a YouTube/Vimeo link. Leave empty to use the background image."),
             text("home.hero.badge", "Small badge above the heading", "Premium Elevator Solutions"),
             text("home.hero.line1", "Heading - line 1", "Elevating Buildings,"),

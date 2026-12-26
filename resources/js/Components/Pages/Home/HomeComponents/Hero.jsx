@@ -13,6 +13,9 @@ const buttonStyles = { primary: btn1, outline: btn2, ghost: btn3 };
 // How dark the layer over the whole photo is (Home > Hero > "Photo brightness")
 const shades = { light: "bg-slate-950/15", medium: "bg-slate-950/40", dark: "bg-slate-950/65" };
 
+// Which part of a wide photo stays visible on narrow phone screens
+const focus = { left: "object-[22%_50%]", center: "object-center", right: "object-[78%_50%]" };
+
 const Hero = () => {
     const { c } = useContent();
     const heroImage = c("home.hero.image");
@@ -31,7 +34,7 @@ const Hero = () => {
                 <img
                     src={heroImage}
                     alt={c("home.hero.imageAlt")}
-                    className="absolute inset-0 h-full w-full scale-105 object-cover"
+                    className={`absolute inset-0 h-full w-full scale-105 object-cover sm:object-center ${focus[c("home.hero.mobileFocus")] ?? focus.center}`}
                 />
             )}
             <MediaEmbed url={c("home.hero.video")} background poster={heroImage} title={c("home.hero.imageAlt")} />
