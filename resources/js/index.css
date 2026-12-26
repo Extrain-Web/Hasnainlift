@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary font (body text) */
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  /* Secondary font (headings) — use with the `font-heading` class */
+  --font-heading: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  /* Site content width — use with the `max-w-site` class */
+  --container-site: 1440px;
+
+  /* Brand colours, taken from the logo: gold (amber-*) and silver (teal-*).
+     Change them here and the whole site follows. */
+  --color-amber-200: #fbe9b7;
+  --color-amber-300: #f8db8d;
+  --color-amber-400: #efc766;
+  --color-amber-500: #dcae4c;
+  --color-amber-600: #b88a35;
+  --color-orange-500: #c69b46;
+  --color-teal-200: #eef2f6;
+  --color-teal-300: #d3dbe4;
+  --color-teal-400: #aeb9c6;
+  --color-teal-500: #6b7a8d;
+  --color-teal-600: #4f5d70;
+
+  /* Animations */
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-fade-in: fade-in 0.7s ease-out;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: scale(1.04); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}

@@ -1,0 +1,285 @@
+import { select, img, text, textarea, image, video, url, list, it, section, headingFields } from "../helpers";
+
+const FAQ_HELP = "Also appears on the Contact page.";
+
+export default {
+    id: "home",
+    label: "Home Page",
+    description: "Everything on the home page, section by section (top to bottom).",
+    sections: [
+        section("layout", "Page Layout & Order", [
+            list(
+                "home.layout.sections",
+                "Sections (top to bottom)",
+                [
+                    { section: "hero", show: "yes", floorName: "Home" },
+                    { section: "plan", show: "yes", floorName: "Plan Your Lift" },
+                    { section: "about", show: "yes", floorName: "About Us" },
+                    { section: "range", show: "yes", floorName: "Our Lift Range" },
+                    { section: "faq", show: "yes", floorName: "FAQ" },
+                    { section: "strip", show: "yes", floorName: "" },
+                    { section: "sectors", show: "yes", floorName: "Where We Serve" },
+                    { section: "partners", show: "yes", floorName: "" },
+                    { section: "reviews", show: "yes", floorName: "Reviews" },
+                    { section: "offices", show: "yes", floorName: "Our Offices" },
+                ],
+                [
+                    it("section", "Section", "select", "Which part of the home page this row controls.", [
+                        { value: "hero", label: "Hero (top banner)" },
+                        { value: "plan", label: "Plan Your Lift (enquiry form)" },
+                        { value: "about", label: "About Section" },
+                        { value: "range", label: "Our Lift Range (product carousel)" },
+                        { value: "faq", label: "Frequently Asked Questions" },
+                        { value: "strip", label: "'Every kind of building' strip" },
+                        { value: "sectors", label: "Where We Serve (building cards)" },
+                        { value: "partners", label: "Our Global Partners" },
+                        { value: "reviews", label: "Customer Reviews" },
+                        { value: "offices", label: "Our Offices" },
+                    ]),
+                    it("show", "Show on website", "toggle"),
+                    it("floorName", "Name in the lift button bar", "text", "Shown on hover in the floor bar on the right side. Leave empty to keep this section out of the bar."),
+                ],
+                {
+                    itemTitleKey: "section",
+                    itemLabel: "Section",
+                    help: "Drag or move rows to change the order of the home page. Turn a row off to hide that section. The lift button bar is built from the visible rows (first = G, then 1, 2, 3 ...).",
+                }
+            ),
+        ]),
+        section("hero", "Hero (top banner)", [
+            image("home.hero.image", "Background image", img("photo-1772721559246-286e6d986d73", 2000)),
+            select("home.hero.shade", "Photo brightness", [
+                { value: "light", label: "Bright (photo clearly visible)" },
+                { value: "medium", label: "Medium" },
+                { value: "dark", label: "Dark" },
+            ], "light", "Choose a darker setting if the text is hard to read on your own photo."),
+            text("home.hero.imageAlt", "Image description (for accessibility)", "City skyline with modern high-rise buildings"),
+            video("home.hero.video", "Background video (optional)", "", "Upload an .mp4 or paste a YouTube/Vimeo link. Leave empty to use the background image."),
+            text("home.hero.badge", "Small badge above the heading", "Premium Elevator Solutions"),
+            text("home.hero.line1", "Heading - line 1", "Elevating Buildings,"),
+            text("home.hero.line2", "Heading - line 2 (highlighted)", "Moving People Forward."),
+            textarea(
+                "home.hero.text",
+                "Paragraph",
+                "Smooth, silent and energy-efficient lifts for homes, offices, hospitals and factories — designed around your building, installed by trained engineers and backed by service you can count on."
+            ),
+            list(
+                "home.hero.buttons",
+                "Buttons",
+                [
+                    { label: "Book a Free Site Survey", link: "/contact", style: "primary" },
+                    { label: "Customize Your Elevator", link: "/products", style: "outline" },
+                    { label: "Ask Our AI Assistant", link: "", style: "ghost" },
+                ],
+                [
+                    it("label", "Label"),
+                    it("link", "Link", "url", "A page like /contact or a full https:// address. Leave empty to keep it as a plain button."),
+                    it("style", "Look", "select", "Primary = solid teal, Outline = amber outline, Ghost = soft glass.", [
+                        { value: "primary", label: "Primary (solid teal)" },
+                        { value: "outline", label: "Outline (amber)" },
+                        { value: "ghost", label: "Ghost (soft glass)" },
+                    ]),
+                ],
+                { itemTitleKey: "label", itemLabel: "Button" }
+            ),
+            list(
+                "home.hero.stats",
+                "Highlights under the buttons",
+                [
+                    { value: "Free", label: "Site Survey & Quote" },
+                    { value: "100%", label: "Custom-Made Cabins" },
+                    { value: "24/7", label: "Emergency Support" },
+                ],
+                [it("value", "Big text"), it("label", "Small label")],
+                { itemTitleKey: "label", itemLabel: "Highlight" }
+            ),
+        ]),
+        section("plan", "Plan Your Lift (enquiry form)", [
+            text("home.plan.eyebrow", "Small label", "Get In Touch"),
+            text("home.plan.title", "Heading", "Plan Your Lift"),
+            textarea(
+                "home.plan.subtitle",
+                "Subtitle",
+                "Tell us about your building and our engineers will call you with the right lift recommendation and a clear quotation — completely free."
+            ),
+            image("home.plan.featuredImage", "Featured image", img("photo-1565417814737-6b4097de8a3a", 1400)),
+            text("home.plan.featuredBadge", "Featured badge", "Featured"),
+            text("home.plan.featuredTitle", "Featured title", "Capsule Lift"),
+            text("home.plan.featuredText", "Featured text", "Panoramic glass cabins with smooth, silent operation"),
+            text("home.plan.phoneLabel", "Phone card label", "Direct Line", "The phone number comes from Site Settings."),
+            text("home.plan.emailLabel", "Email card label", "Email Inquiries", "The email comes from Site Settings."),
+            text("home.plan.addressLabel", "Address card label", "Headquarters", "The address comes from Site Settings."),
+            text("home.plan.formTitle", "Form title", "Plan Your Elevator"),
+            text("home.plan.formSubtitle", "Form subtitle", "Fill in the details below to receive a custom proposal."),
+            text("home.plan.nameLabel", "Name - label", "Name"),
+            text("home.plan.namePlaceholder", "Name - placeholder", "Your Full Name"),
+            text("home.plan.phoneFieldLabel", "Phone - label", "Phone"),
+            text("home.plan.phonePlaceholder", "Phone - placeholder", "+0800-7777777"),
+            text("home.plan.emailFieldLabel", "Email - label", "Email"),
+            text("home.plan.emailPlaceholder", "Email - placeholder", "you@company.com"),
+            text("home.plan.locationLabel", "Location - label", "Project Location"),
+            text("home.plan.locationPlaceholder", "Location - placeholder", "Middle Badda, Dhaka"),
+            text("home.plan.messageLabel", "Message - label", "Message"),
+            text("home.plan.messagePlaceholder", "Message - placeholder", "Tell us about your project specifications, elevator capacity, floors, or custom requirements..."),
+            text("home.plan.submitLabel", "Submit button label", "Submit Inquiry"),
+            text("home.plan.thanks", "Thank-you message", "Thank you! Our team will contact you shortly."),
+        ]),
+        section("about", "About Section (also shown on the About page)", [
+            text("home.about.eyebrow", "Small label", "Who We Are"),
+            text("home.about.title", "Heading", "About Hasnain Lift"),
+            text("home.about.subtitle", "Subtitle", "Engineering Safe, Smart & Seamless Vertical Transit"),
+            textarea(
+                "home.about.text",
+                "Paragraph",
+                "Hasnain Lift helps you choose, install and maintain the right lift for your building. We start with a free site survey, design a lift around the way your building is used, and install it with trained engineers. After handover our service team keeps it running safely and smoothly — with maintenance plans and 24/7 emergency support."
+            ),
+            list(
+                "home.about.phases",
+                "Process phases",
+                [
+                    {
+                        title: "Design & Planning",
+                        badge: "Tailored to Your Building",
+                        image: img("photo-1758448511533-e1502259fff6", 1200),
+                        text: "Our engineers study your shaft, building height and daily traffic, then design the right capacity, speed and cabin so your lift fits both your building and your budget.",
+                    },
+                    {
+                        title: "Quality Build",
+                        badge: "Precision & Strict Checks",
+                        image: img("photo-1543593450-4faaab9a0f6e", 1200),
+                        text: "Cabins, doors and control panels are prepared with quality components and careful workmanship, with checks at every stage so the finished lift rides smooth and quiet.",
+                    },
+                    {
+                        title: "Safety Testing",
+                        badge: "Tested Before Handover",
+                        image: img("photo-1621905251918-48416bd8575a", 1200),
+                        text: "Every installation is tested for ride quality, door operation and safety systems — overload protection, emergency braking and rescue devices — before it is handed over to you.",
+                    },
+                ],
+                [it("title", "Title"), it("badge", "Image badge"), it("image", "Image", "image"), it("text", "Description", "textarea")],
+                { itemLabel: "Phase" }
+            ),
+            list(
+                "home.about.stats",
+                "Statistics",
+                [
+                    { number: "24", suffix: "/7", label: "Emergency Support" },
+                    { number: "6", suffix: "+", label: "Lift Types" },
+                    { number: "100", suffix: "%", label: "Customisable" },
+                ],
+                [it("number", "Number", "text", "Digits only, e.g. 24. It counts up on scroll."), it("suffix", "Suffix", "text", "e.g. + or % or /7"), it("label", "Label")],
+                { itemTitleKey: "label", itemLabel: "Statistic" }
+            ),
+            text("home.about.processLabel", "'Explore our process' label", "Explore Our Process"),
+            text("home.about.buttonLabel", "Button label", "Explore More"),
+            url("home.about.buttonLink", "Button link", "/about"),
+        ]),
+        section("range", "Our Lift Range (product carousel)", [
+            ...headingFields("home.range", "Our Lift Range", "Lifts for every building, every budget."),
+            text("home.range.buttonLabel", "Card button label", "Explore Range"),
+        ]),
+        section("faq", "Frequently Asked Questions", [
+            ...headingFields("home.faq", "Frequently Asked Questions", "Everything you might want to know before you call."),
+            list(
+                "faq.items",
+                "Questions & answers",
+                [
+                    {
+                        question: "Why should I choose Hasnain Lift?",
+                        answer: "Hasnain Lift delivers safe, reliable and customised lift solutions. We combine modern technology, quality components and dependable after-sales service — with a free site survey, a clear quotation and support that continues long after handover.",
+                        visible: "yes",
+                    },
+                    {
+                        question: "What types of lifts does Hasnain Lift offer?",
+                        answer: "We offer passenger, capsule, hospital, cargo, home and car parking lifts — for residential, commercial and industrial buildings.",
+                        visible: "yes",
+                    },
+                    {
+                        question: "Can the lift be made to suit my building?",
+                        answer: "Yes. Cabin size, finishes, door style, lighting and control panels are tailored to your building. During the free site survey our engineers confirm exactly what fits your shaft, budget and design.",
+                        visible: "yes",
+                    },
+                    {
+                        question: "How safe are Hasnain Lift products?",
+                        answer: "Safety is built into every lift: overload protection, emergency braking, automatic rescue devices and door safety sensors. Each installation is tested thoroughly before it is handed over to you.",
+                        visible: "yes",
+                    },
+                    {
+                        question: "Can I customize my elevator?",
+                        answer: "Absolutely. You can choose cabin size, finishes, lighting, door style and control panels to match your building and design preferences.",
+                        visible: "yes",
+                    },
+                    {
+                        question: "Do you provide installation and maintenance services?",
+                        answer: "Yes. Our certified engineers handle complete installation, and our service teams provide scheduled maintenance and 24/7 emergency support.",
+                        visible: "yes",
+                    },
+                    {
+                        question: "Will a new lift save electricity?",
+                        answer: "Yes. Modern gearless motors, VVVF drives and LED lighting use noticeably less electricity than older lifts, which lowers your running costs month after month.",
+                        visible: "yes",
+                    },
+                    {
+                        question: "How do I choose the right elevator for my building?",
+                        answer: "Our team visits your site, studies building height, traffic and usage, and then recommends the right capacity, speed and lift type.",
+                        visible: "yes",
+                    },
+                    {
+                        question: "How can I get a quotation?",
+                        answer: "Fill in the inquiry form on this page or call our direct line. Our team will contact you with a custom proposal.",
+                        visible: "yes",
+                    },
+                    {
+                        question: "Why is regular elevator maintenance important?",
+                        answer: "Regular maintenance keeps your lift safe, extends its lifespan, prevents unexpected breakdowns and keeps energy usage low.",
+                        visible: "yes",
+                    },
+                ],
+                [it("question", "Question"), it("answer", "Answer", "textarea"), it("visible", "Show on website", "toggle", "Turn off to hide it without deleting.")],
+                { itemTitleKey: "question", itemLabel: "Question", help: FAQ_HELP }
+            ),
+        ]),
+        section("strip", "'Every kind of building' scrolling strip", [
+            ...headingFields("home.strip", "One Lift Partner, Every Kind of Building", "Homes, offices, hospitals, factories, malls and institutions — we have the right lift for each."),
+        ]),
+        section("sectors", "Where We Serve (building cards)", [
+            ...headingFields("home.sectors", "Lifts for Every Building", "Whatever you are building, we will recommend the lift that fits it perfectly."),
+            text("home.sectors.buttonLabel", "Card link label", "See More"),
+            text("home.sectors.count", "How many cards to show", "4", "A number. The cards come from Projects > Sectors list (first ones)."),
+        ]),
+        section("partners", "Our Global Partners", [
+            ...headingFields("home.partners", "Our Global Partners", "The international companies we work with."),
+            list(
+                "home.partners.items",
+                "Partners",
+                [],
+                [
+                    it("name", "Company name"),
+                    it("logo", "Logo", "image"),
+                    it("link", "Website", "url", "Optional."),
+                    it("show", "Show on website", "toggle"),
+                ],
+                { itemTitleKey: "name", itemLabel: "Partner", help: "The section appears on the website as soon as one partner is added." }
+            ),
+        ]),
+        section("reviews", "Customer Reviews", [
+            ...headingFields("home.reviews", "What Our Customers Say", "Ratings and reviews from the people who use our lifts."),
+            text("home.reviews.writeLabel", "Button label", "Write a Review", "Approve or hide the reviews themselves in the Reviews menu on the left."),
+            text("home.reviews.ratingLabel", "Rating label", "Your rating"),
+            text("home.reviews.ratingError", "Message when no star is chosen", "Please choose a star rating."),
+            text("home.reviews.nameLabel", "Name label", "Your name"),
+            text("home.reviews.companyLabel", "Company label", "Company or building (optional)"),
+            text("home.reviews.messageLabel", "Review label", "Your review"),
+            text("home.reviews.submitLabel", "Submit button label", "Send Review"),
+            text("home.reviews.moreLabel", "'Show more' label", "Show more reviews"),
+            text("home.reviews.thanks", "Thank-you message", "Thank you! Your review will appear here once our team has checked it."),
+        ]),
+        section("offices", "Our Offices", [
+            ...headingFields("home.offices", "Our Offices & Service Network", "Find the office nearest to your project — or call us and our team will come to you."),
+        ]),
+        section("seo", "SEO (browser tab & Google)", [
+            text("home.seo.title", "Page title", "", "Leave empty to use the default title from Site Settings."),
+            textarea("home.seo.description", "Meta description", "Safe, smart and energy-efficient lifts for residential, commercial and industrial buildings."),
+        ]),
+    ],
+};

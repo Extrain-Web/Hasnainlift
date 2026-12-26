@@ -1,0 +1,133 @@
+import { img, text, textarea, list, it, toggle, section, heroSection, seoSection, headingFields, iconField } from "../helpers";
+
+const OFFICE_HELP = "Also appears on the Home page (Our Offices).";
+const office = (name, lon, lat, address, phone, hq = "no") => ({ name, hq, lon, lat, address, phone });
+
+export default {
+    id: "contact",
+    label: "Contact Page",
+    description: "Contact cards, enquiry form, offices and map.",
+    sections: [
+        heroSection("contact", {
+            image: img("photo-1758448721205-8465cebc26af", 2000),
+            eyebrow: "Contact Us",
+            title: "Let's Build Something",
+            highlight: "That Moves People",
+            subtitle: "Whether you're planning a new building, upgrading an old lift or need urgent service — our engineers are ready to help.",
+            crumb: "Contact Us",
+        }),
+        section("cards", "Contact Cards", [
+            list(
+                "contact.cards.items",
+                "Cards",
+                [
+                    { icon: "phone", title: "Call Us", value: "+0800-7777777", note: "Sales & project inquiries", link: "tel:+08007777777", action: "Call Now", urgent: "no" },
+                    { icon: "mail", title: "Email Us", value: "hasnainlift.bd@gmail.com", note: "We reply within one business day", link: "mailto:hasnainlift.bd@gmail.com", action: "Send Email", urgent: "no" },
+                    { icon: "pin", title: "Visit Head Office", value: "PRAN Center, 105 Middle Badda", note: "Dhaka-1212, Bangladesh", link: "https://maps.google.com/?q=PRAN+Center+105+Middle+Badda+Dhaka", action: "Get Directions", urgent: "no" },
+                    { icon: "headset", title: "24/7 Emergency", value: "Rapid Response Unit", note: "Lift breakdown & rescue support", link: "tel:+08007777777", action: "Call Emergency", urgent: "yes" },
+                ],
+                [
+                    iconField(),
+                    it("title", "Title"),
+                    it("value", "Main value"),
+                    it("note", "Small note"),
+                    it("link", "Link", "url", "tel:..., mailto:... or a web address."),
+                    it("action", "Action label"),
+                    it("urgent", "Emergency style (red)", "toggle", "Yes shows the card in red."),
+                ],
+                { itemTitleKey: "title", itemLabel: "Card" }
+            ),
+        ]),
+        section("form", "Enquiry Form", [
+            text("contact.form.eyebrow", "Small label", "Send a Message"),
+            text("contact.form.title", "Heading", "Plan Your Elevator"),
+            textarea("contact.form.subtitle", "Subtitle", "Tell us about your project and receive a custom proposal — free of charge."),
+            text("contact.form.interestLabel", "'Interested in' label", "I'm interested in"),
+            list("contact.form.inquiryTypes", "Inquiry types (chips)", ["New Installation", "Maintenance", "Modernization", "Spare Parts", "Other"].map((name) => ({ name })), [it("name", "Option")], { itemTitleKey: "name", itemLabel: "Option" }),
+            list("contact.form.buildingTypes", "Building types (drop-down)", ["Residential", "Commercial / Office", "Hospital", "Industrial / Factory", "Shopping Mall", "Government"].map((name) => ({ name })), [it("name", "Option")], { itemTitleKey: "name", itemLabel: "Option" }),
+            text("contact.form.nameLabel", "Full name - label", "Full Name"),
+            text("contact.form.namePlaceholder", "Full name - placeholder", "Your full name"),
+            text("contact.form.phoneLabel", "Phone - label", "Phone"),
+            text("contact.form.phonePlaceholder", "Phone - placeholder", "01XXXXXXXXX"),
+            text("contact.form.emailLabel", "Email - label", "Email"),
+            text("contact.form.emailPlaceholder", "Email - placeholder", "you@company.com"),
+            text("contact.form.companyLabel", "Company - label", "Company / Organization"),
+            text("contact.form.companyPlaceholder", "Company - placeholder", "Company name (optional)"),
+            text("contact.form.buildingLabel", "Building type - label", "Building Type"),
+            text("contact.form.buildingPlaceholder", "Building type - placeholder", "Select building type"),
+            text("contact.form.locationLabel", "Location - label", "Project Location"),
+            text("contact.form.locationPlaceholder", "Location - placeholder", "e.g. Middle Badda, Dhaka"),
+            text("contact.form.floorsLabel", "Floors - label", "Number of Floors"),
+            text("contact.form.floorsPlaceholder", "Floors - placeholder", "e.g. 12"),
+            text("contact.form.liftsLabel", "Lifts - label", "Lifts Required"),
+            text("contact.form.liftsPlaceholder", "Lifts - placeholder", "e.g. 2"),
+            text("contact.form.messageLabel", "Message - label", "Message"),
+            text("contact.form.messagePlaceholder", "Message - placeholder", "Tell us about your project specifications, elevator capacity, floors, or custom requirements..."),
+            text("contact.form.productPrefix", "Prefilled message when a product is chosen", "I would like to inquire about:", "The product name is added after this text."),
+            text("contact.form.submitLabel", "Submit button label", "Submit Inquiry"),
+            text("contact.form.sendingLabel", "Sending label", "Sending..."),
+            text("contact.form.privacy", "Privacy note", "Your information is kept private and never shared."),
+            text("contact.form.successTitle", "Success - title", "Inquiry Received!"),
+            textarea("contact.form.successText", "Success - text", "Thank you for contacting Hasnain Lift. Our project team will call you within one business day."),
+            text("contact.form.referenceLabel", "Success - reference label", "Reference:"),
+            text("contact.form.againLabel", "Success - 'send another' button", "Send Another Inquiry"),
+        ]),
+        section("map", "Map & Side Panels", [
+            toggle("contact.map.showMap", "Show the map card", "yes"),
+            toggle("contact.map.showHours", "Show the office hours card", "yes"),
+            toggle("contact.map.showFollow", "Show the social links card", "yes"),
+            text("contact.map.badge", "Map badge", "Head Office"),
+            text("contact.map.title", "Map card - title", "PRAN Center"),
+            text("contact.map.address", "Map card - address", "105 Middle Badda, Dhaka-1212, Bangladesh"),
+            text("contact.map.hoursTitle", "Office hours - heading", "Office Hours"),
+            list(
+                "contact.map.hours",
+                "Office hours",
+                [
+                    { day: "Saturday – Thursday", time: "9:00 AM – 6:00 PM" },
+                    { day: "Friday", time: "Closed" },
+                    { day: "Emergency Service", time: "24 / 7" },
+                ],
+                [it("day", "Day(s)"), it("time", "Time", "text", "Write Closed to show it in red.")],
+                { itemTitleKey: "day", itemLabel: "Row" }
+            ),
+            text("contact.map.followTitle", "Social card - title", "Follow Our Work"),
+            text("contact.map.followText", "Social card - text", "Project updates, installations and news."),
+        ]),
+        section("offices", "Offices", [
+            ...headingFields("contact.offices", "Our Offices & Service Network", "Find the office nearest to your project — or call us and our team will come to you."),
+            text("contact.offices.hqBadge", "Head-office badge", "Head Office"),
+            text("contact.offices.salesBadge", "Branch badge (after the name)", "Sales Office"),
+            text("contact.offices.divisionSuffix", "Card title suffix (after the name)", "Division"),
+            text("contact.offices.hqChip", "'HQ' chip", "HQ"),
+            text("contact.offices.responseText", "Response line", "24/7 Rapid Response & Service Unit Active"),
+            list(
+                "offices.items",
+                "Offices",
+                [
+                    office("Dhaka", "90.4", "23.8", "PRAN Center, 105 Middle Badda, Dhaka-1212", "+0800-7777777", "yes"),
+                    office("Chittagong", "91.8", "22.35", "Chittagong, Bangladesh", "+0800-7777777"),
+                    office("Sylhet", "91.87", "24.9", "Sylhet, Bangladesh", "+0800-7777777"),
+                    office("Rajshahi", "88.6", "24.37", "Rajshahi, Bangladesh", "+0800-7777777"),
+                    office("Khulna", "89.55", "22.82", "KDA Commercial Avenue, Royal Moar, Khulna-9100", "01769696599"),
+                    office("Barisal", "90.35", "22.7", "Barisal, Bangladesh", "+0800-7777777"),
+                    office("Rangpur", "89.25", "25.75", "Rangpur, Bangladesh", "+0800-7777777"),
+                    office("Mymensingh", "90.4", "24.75", "Mymensingh, Bangladesh", "+0800-7777777"),
+                ],
+                [
+                    it("name", "Division / city"),
+                    it("hq", "Head office", "toggle", "Yes marks this as the head office."),
+                    it("address", "Address", "textarea"),
+                    it("phone", "Phone"),
+                    it("lon", "Map longitude", "text", "Position on the Bangladesh map, e.g. 90.4"),
+                    it("lat", "Map latitude", "text", "e.g. 23.8"),
+                ],
+                { itemTitleKey: "name", itemLabel: "Office", help: OFFICE_HELP }
+            ),
+        ]),
+        section("faq", "FAQ Section", [
+            ...headingFields("contact.faq", "Frequently Asked Questions", "Everything you might want to know before you call."),
+        ]),
+        seoSection("contact", "Contact", "Contact Hasnain Lift for a free site survey, quotation or urgent lift service."),
+    ],
+};
