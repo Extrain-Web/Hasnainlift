@@ -1,14 +1,15 @@
 import { showToggle, img, text, list, it, itList, section, heroSection, seoSection, ctaSection } from "../helpers";
 
-const P_HELP = "Products marked 'Show on Home page' also appear in the Home page 'Our Lift Range' carousel.";
+const P_HELP = "Products marked 'Show on Home page' also appear in the Home page 'Our Lift Range' section.";
 
 // specs: "Label: value" lines, shown on the card
-const p = (code, name, category, picture, specs, featured = "no") => ({
+const p = (code, name, category, picture, specs, featured = "no", door = "") => ({
     code,
     name,
     category,
     description: "",
     image: picture.startsWith("photo-") ? img(picture, 900) : `/images/products/${picture}.webp`,
+    doorImage: door && `/images/products/door-${door}.webp`,
     specs: specs.join("\n"),
     featured,
     visible: "yes",
@@ -17,8 +18,10 @@ const p = (code, name, category, picture, specs, featured = "no") => ({
 // The cabin designs share the same handrail and floor options
 const HANDRAIL = "Handrail: Flat stainless steel (other types available)";
 const FLOOR = "Floor: PVC (other designs available)";
+// The door of each cabin design: same colour and pattern as the cabin
+const DOORS = { "HLC-02": "wave", "HLC-04": "honeycomb", "HLC-07": "chevron", "HLC-09": "brick", "HLC-10": "horizon", "HLC-11": "diamond", "HLC-17": "gold", "HLC-23": "rose-gold", "HLC-24": "black", "HLC-27": "black" };
 const cabin = (code, name, category, wall, ceiling, featured) =>
-    p(code, name, category, code.toLowerCase(), [`Wall: ${wall}`, `Ceiling: ${ceiling}`, HANDRAIL, FLOOR], featured);
+    p(code, name, category, code.toLowerCase(), [`Wall: ${wall}`, `Ceiling: ${ceiling}`, HANDRAIL, FLOOR], featured, DOORS[code] ?? "silver");
 
 const PANEL = "Mirror steel frame, light panel in the middle, downlights on both sides";
 const SPOTS = "Mirror steel with five LED spotlights";
@@ -26,7 +29,7 @@ const SPOTS = "Mirror steel with five LED spotlights";
 export default {
     id: "products",
     label: "Products Page",
-    description: "The product catalogue. The product list is also used by the Home page carousel.",
+    description: "The product catalogue. The product list is also used by the Home page.",
     sections: [
         heroSection("products", {
             image: img("photo-1768346564825-6f90c0b89e2e", 2000),
@@ -73,7 +76,7 @@ export default {
                     cabin("HLC-15", "Silver Mirror", "Silver Cabin", "Hairline steel sides, plain mirror steel centre", PANEL),
                     cabin("HLC-16", "Silver Black Line", "Silver Cabin", "Hairline steel with vertical black strips", SPOTS),
                     cabin("HLC-17", "Golden Diamond", "Gold & Rose Gold Cabin", "Gold hairline steel sides, gold mirror centre with etched diamonds", "Gold mirror frame, light panel in the middle, downlights on both sides", "yes"),
-                    cabin("HLC-23", "Rose Gold Hairline", "Gold & Rose Gold Cabin", "Rose gold mirror sides, rose gold hairline centre", "Rose gold mirror with five LED spotlights"),
+                    cabin("HLC-23", "Rose Gold Hairline", "Gold & Rose Gold Cabin", "Rose gold mirror sides, rose gold hairline centre", "Rose gold mirror with five LED spotlights", "yes"),
                     cabin("HLC-24", "Black Hairline", "Black Cabin", "Black hairline stainless steel", "Black mirror with five LED spotlights"),
                     cabin("HLC-27", "Black Walnut", "Black Cabin", "Black hairline steel sides, walnut slat centre", "Black mirror with LED light strips", "yes"),
                     cabin("HLC-25", "Silver Black Marble", "Printed Glass Cabin", "Hairline steel sides, black marble print on tempered glass", PANEL),
@@ -108,9 +111,10 @@ export default {
                     it("name", "Name"),
                     it("category", "Category", "text", "Write it exactly as in the category list above."),
                     it("image", "Picture", "image"),
+                    it("doorImage", "Door picture (optional)", "image", "Small picture in the corner of the main one; it opens large when tapped."),
                     it("description", "Short description (optional)", "textarea"),
                     it("specs", "Information on the card", "textarea", "One per line, like this: Capacity: 800 to 5000 kg"),
-                    it("featured", "Show on Home page", "toggle", "Adds it to the 'Our Lift Range' carousel."),
+                    it("featured", "Show on Home page", "toggle", "Adds it to the 'Our Lift Range' section."),
                     it("visible", "Show on website", "toggle", "Turn off to hide it without deleting."),
                     it("details", "Full description (only for the details page)", "textarea", "Each new line becomes a new paragraph."),
                     it("features", "Key features (only for the details page)", "textarea", "One point per line."),
@@ -118,6 +122,8 @@ export default {
                 ],
                 { itemTitleKey: "name", itemLabel: "Product", help: P_HELP }
             ),
+            text("products.catalogue.doorLabel", "Small door picture - label", "Door"),
+            text("products.catalogue.cabinLabel", "Small cabin picture - label", "Cabin"),
             text("products.catalogue.detailsLabel", "'Details' button label", "Details"),
             text("products.catalogue.inquireLabel", "'Inquire' button label", "Inquire"),
             text("products.catalogue.emptyText", "Text when a category has no products", "No products in this category yet."),

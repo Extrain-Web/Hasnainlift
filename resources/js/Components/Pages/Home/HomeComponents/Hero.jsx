@@ -19,6 +19,7 @@ const focus = { left: "object-[22%_50%]", center: "object-center", right: "objec
 const Hero = () => {
     const { c } = useContent();
     const heroImage = c("home.hero.image");
+    const phoneImage = c("home.hero.mobileImage");
     const stats = arr(c("home.hero.stats")).filter((stat) => stat.value || stat.label);
     const buttons = arr(c("home.hero.buttons")).filter((button) => button.label);
     if (!isOn(c("home.hero.show"))) return null;
@@ -34,25 +35,27 @@ const Hero = () => {
                 <img
                     src={heroImage}
                     alt={c("home.hero.imageAlt")}
-                    className={`absolute inset-0 h-full w-full scale-105 object-cover sm:object-center ${focus[c("home.hero.mobileFocus")] ?? focus.center}`}
+                    className={`absolute inset-0 h-full w-full object-cover lg:object-center ${phoneImage ? "hidden lg:block" : (focus[c("home.hero.mobileFocus")] ?? focus.center)}`}
                 />
             )}
+            {phoneImage && <img src={phoneImage} alt={c("home.hero.imageAlt")} className="absolute inset-x-0 top-0 h-[64svh] w-full object-cover object-top lg:hidden" />}
             <MediaEmbed url={c("home.hero.video")} background poster={heroImage} title={c("home.hero.imageAlt")} />
             {/* Overlays */}
             <div className={`absolute inset-0 ${shades[c("home.hero.shade")] ?? shades.light}`} />
             {/* Darker only behind the text, so the photo stays clear around it */}
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_95%_70%_at_center,rgba(2,6,23,0.72)_0%,rgba(2,6,23,0.5)_55%,transparent_100%)] sm:bg-[radial-gradient(ellipse_55%_60%_at_center,rgba(2,6,23,0.72)_0%,rgba(2,6,23,0.5)_55%,transparent_100%)]" />
+            <div className="absolute inset-0 hidden bg-gradient-to-r from-slate-950/90 via-slate-950/55 via-45% to-transparent to-65% lg:block" />
+            <div className="absolute inset-x-0 top-0 h-[64svh] bg-gradient-to-t from-slate-950 via-slate-950/50 via-25% to-transparent to-60% lg:hidden" />
             <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-slate-950 to-transparent" />
 
             {/* Content */}
-            <div className="relative mx-auto w-full max-w-site px-5 pt-32 pb-20 sm:px-10 lg:px-16 xl:px-24">
-                <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+            <div className="relative mx-auto w-full max-w-site px-5 pt-[46svh] pb-16 sm:px-10 lg:pt-32 lg:pb-20 lg:px-16 xl:px-24">
+                <div className="mx-auto flex max-w-2xl flex-col items-center text-center lg:mx-0 lg:items-start lg:text-left">
                     <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/50 bg-slate-950/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-amber-400">
                         <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
                         {c("home.hero.badge")}
                     </span>
 
-                    <h1 className="mt-6 text-4xl leading-tight font-semibold text-white sm:text-5xl lg:text-6xl">
+                    <h1 className="mt-6 text-4xl leading-tight font-semibold text-white sm:text-5xl xl:text-6xl">
                         {c("home.hero.line1")}
                         <span className="block bg-gradient-to-r from-teal-300 to-amber-400 bg-clip-text text-transparent">
                             {c("home.hero.line2")}
@@ -65,7 +68,7 @@ const Hero = () => {
 
                     {/* Buttons */}
                     {buttons.length > 0 && (
-                        <div className="mt-10 flex flex-wrap justify-center gap-4">
+                        <div className="mt-8 flex flex-wrap justify-center gap-4 lg:justify-start">
                             {buttons.map((button, index) => {
                                 const style = buttonStyles[button.style] ? button.style : "primary";
                                 const className = buttonStyles[style];

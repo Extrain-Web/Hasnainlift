@@ -3,13 +3,13 @@ import Reveal from "../../../Shared/Reveal";
 import SectionHeading from "../../../Shared/SectionHeading";
 import Icon from "../../../Shared/Icon";
 import { useContent } from "../../../../content/ContentProvider";
-import { arr, num, isOn } from "../../../../lib/content";
+import { arr, num } from "../../../../lib/content";
 
 const ProjectsSection = () => {
     const { c } = useContent();
     const count = num(c("home.sectors.count")) || 4;
     const featured = arr(c("sectors.items")).slice(0, count);
-    if (!isOn(c("home.sectors.show"))) return null;
+    if (featured.length === 0) return null;
     return (
         <section className="relative overflow-hidden bg-[#0b0f14] py-24 lg:py-28">
             <div className="pointer-events-none absolute -bottom-40 -left-40 h-[500px] w-[500px] rounded-full bg-teal-500/10 blur-3xl" />

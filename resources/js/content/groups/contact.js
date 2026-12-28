@@ -23,7 +23,7 @@ export default {
                 [
                     { icon: "phone", title: "Call Us", value: "+0800-7777777", note: "Sales & project inquiries", link: "tel:+08007777777", action: "Call Now", urgent: "no" },
                     { icon: "mail", title: "Email Us", value: "hasnainlift.bd@gmail.com", note: "We reply within one business day", link: "mailto:hasnainlift.bd@gmail.com", action: "Send Email", urgent: "no" },
-                    { icon: "pin", title: "Visit Head Office", value: "PRAN Center, 105 Middle Badda", note: "Dhaka-1212, Bangladesh", link: "https://maps.google.com/?q=PRAN+Center+105+Middle+Badda+Dhaka", action: "Get Directions", urgent: "no" },
+                    { icon: "pin", title: "Visit Head Office", value: "Eastern Housing, Demra", note: "Dhaka, Bangladesh", link: "https://maps.google.com/?q=Eastern+Housing+Demra+Dhaka", action: "Get Directions", urgent: "no" },
                     { icon: "headset", title: "24/7 Emergency", value: "Rapid Response Unit", note: "Lift breakdown & rescue support", link: "tel:+08007777777", action: "Call Emergency", urgent: "yes" },
                 ],
                 [
@@ -56,7 +56,7 @@ export default {
             text("contact.form.buildingLabel", "Building type - label", "Building Type"),
             text("contact.form.buildingPlaceholder", "Building type - placeholder", "Select building type"),
             text("contact.form.locationLabel", "Location - label", "Project Location"),
-            text("contact.form.locationPlaceholder", "Location - placeholder", "e.g. Middle Badda, Dhaka"),
+            text("contact.form.locationPlaceholder", "Location - placeholder", "e.g. Demra, Dhaka"),
             text("contact.form.floorsLabel", "Floors - label", "Number of Floors"),
             text("contact.form.floorsPlaceholder", "Floors - placeholder", "e.g. 12"),
             text("contact.form.liftsLabel", "Lifts - label", "Lifts Required"),
@@ -77,8 +77,8 @@ export default {
             toggle("contact.map.showHours", "Show the office hours card", "yes"),
             toggle("contact.map.showFollow", "Show the social links card", "yes"),
             text("contact.map.badge", "Map badge", "Head Office"),
-            text("contact.map.title", "Map card - title", "PRAN Center"),
-            text("contact.map.address", "Map card - address", "105 Middle Badda, Dhaka-1212, Bangladesh"),
+            text("contact.map.title", "Map card - title", "Hasnain Lift"),
+            text("contact.map.address", "Map card - address", "Eastern Housing, Demra, Dhaka, Bangladesh"),
             text("contact.map.hoursTitle", "Office hours - heading", "Office Hours"),
             list(
                 "contact.map.hours",
@@ -105,7 +105,7 @@ export default {
                 "offices.items",
                 "Offices",
                 [
-                    office("Dhaka", "90.4", "23.8", "PRAN Center, 105 Middle Badda, Dhaka-1212", "+0800-7777777", "yes"),
+                    office("Dhaka", "90.4", "23.8", "Eastern Housing, Demra, Dhaka", "+0800-7777777", "yes"),
                     office("Chittagong", "91.8", "22.35", "Chittagong, Bangladesh", "+0800-7777777"),
                     office("Sylhet", "91.87", "24.9", "Sylhet, Bangladesh", "+0800-7777777"),
                     office("Rajshahi", "88.6", "24.37", "Rajshahi, Bangladesh", "+0800-7777777"),

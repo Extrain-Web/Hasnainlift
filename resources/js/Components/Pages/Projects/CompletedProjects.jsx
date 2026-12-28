@@ -2,18 +2,23 @@ import Reveal from "../../Shared/Reveal";
 import SectionHeading from "../../Shared/SectionHeading";
 import Icon from "../../Shared/Icon";
 import { useContent } from "../../../content/ContentProvider";
-import { arr, isOn, isVisible } from "../../../lib/content";
+import { Link } from "react-router";
+import { num } from "../../../lib/content";
+import { completedProjects } from "../../../lib/details";
 
 // Finished installations added in the admin; hidden until there is at least one
-const CompletedProjects = () => {
+// home = the shorter version on the Home page
+const CompletedProjects = ({ home = false }) => {
     const { c } = useContent();
-    const projects = arr(c("projects.completed.items")).filter((p) => isVisible(p.show) && (p.name || p.image));
-    if (!isOn(c("projects.completed.show")) || projects.length === 0) return null;
+    const all = completedProjects(c);
+    const projects = home ? all.slice(0, num(c("home.projects.count")) || 6) : all;
+    const from = home ? "home.projects" : "projects.completed";
+    if (projects.length === 0) return null;
 
     return (
         <section className="py-20 lg:py-24">
             <div className="mx-auto w-full max-w-site px-5 sm:px-10 lg:px-16 xl:px-24">
-                <SectionHeading title={c("projects.completed.title")} subtitle={c("projects.completed.subtitle")} />
+                <SectionHeading title={c(`${from}.title`)} subtitle={c(`${from}.subtitle`)} />
                 <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {projects.map((project, index) => (
                         <Reveal key={index} delay={(index % 3) * 100} className="h-full">
@@ -53,6 +58,13 @@ const CompletedProjects = () => {
                         </Reveal>
                     ))}
                 </div>
+                {home && c("home.projects.buttonLabel") && (
+                    <div className="mt-12 text-center">
+                        <Link to="/projects" className="inline-flex rounded-xl border border-amber-400/70 px-7 py-3.5 text-sm font-semibold text-amber-400 transition hover:bg-amber-400 hover:text-slate-950">
+                            {c("home.projects.buttonLabel")}
+                        </Link>
+                    </div>
+                )}
             </div>
         </section>
     );

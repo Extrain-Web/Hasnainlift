@@ -7,20 +7,28 @@ import Collection from "./HomeComponents/Collection";
 import FAQ from "./HomeComponents/FAQ";
 import TrustedBy from "./HomeComponents/TrustedBy";
 import ProjectsSection from "./HomeComponents/ProjectsSection";
+import CompletedProjects from "../Projects/CompletedProjects";
 import Partners from "./HomeComponents/Partners";
 import Reviews from "./HomeComponents/Reviews";
 import Presence from "./HomeComponents/Presence";
 import { useContent } from "../../../content/ContentProvider";
 import { defaults } from "../../../content/schema";
 import { arr, isOn } from "../../../lib/content";
+import { completedProjects } from "../../../lib/details";
 import usePageTitle from "../../../hooks/usePageTitle";
 
 // Every home section the admin can place, by its id in Home > Page Layout & Order
+const HomeProjects = () => {
+    const { c } = useContent();
+    return completedProjects(c).length ? <CompletedProjects home /> : <ProjectsSection />;
+};
+
 const sectionComponents = {
     hero: Hero,
     plan: ExperienceElevation,
     about: AboutSection,
     range: Collection,
+    projects: HomeProjects,
     faq: FAQ,
     strip: TrustedBy,
     sectors: ProjectsSection,
@@ -35,6 +43,7 @@ const showKeys = {
     plan: "home.plan.show",
     about: "home.about.show",
     range: "home.range.show",
+    projects: "home.projects.show",
     faq: "home.faq.show",
     strip: "home.strip.show",
     sectors: "home.sectors.show",

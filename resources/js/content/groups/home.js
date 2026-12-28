@@ -13,22 +13,24 @@ export default {
                 "Sections (top to bottom)",
                 [
                     { section: "hero", show: "yes", floorName: "Home" },
-                    { section: "plan", show: "yes", floorName: "Plan Your Lift" },
-                    { section: "about", show: "yes", floorName: "About Us" },
-                    { section: "range", show: "yes", floorName: "Our Lift Range" },
-                    { section: "faq", show: "yes", floorName: "FAQ" },
-                    { section: "strip", show: "yes", floorName: "" },
-                    { section: "sectors", show: "yes", floorName: "Where We Serve" },
-                    { section: "partners", show: "yes", floorName: "" },
-                    { section: "reviews", show: "yes", floorName: "Reviews" },
-                    { section: "offices", show: "yes", floorName: "Our Offices" },
+                    { section: "range", show: "yes", floorName: "Our Lifts" },
+                    { section: "projects", show: "yes", floorName: "Our Projects" },
+                    { section: "partners", show: "yes", floorName: "Global Partners" },
+                    { section: "plan", show: "yes", floorName: "Customize Your Elevator" },
+                    { section: "about", show: "no", floorName: "About Us" },
+                    { section: "sectors", show: "no", floorName: "Where We Serve" },
+                    { section: "strip", show: "no", floorName: "" },
+                    { section: "faq", show: "no", floorName: "FAQ" },
+                    { section: "reviews", show: "no", floorName: "Reviews" },
+                    { section: "offices", show: "no", floorName: "Our Offices" },
                 ],
                 [
                     it("section", "Section", "select", "Which part of the home page this row controls.", [
                         { value: "hero", label: "Hero (top banner)" },
-                        { value: "plan", label: "Plan Your Lift (enquiry form)" },
+                        { value: "plan", label: "Customize Your Elevator (enquiry form)" },
                         { value: "about", label: "About Section" },
-                        { value: "range", label: "Our Lift Range (product carousel)" },
+                        { value: "range", label: "Our Lift Range (products)" },
+                        { value: "projects", label: "Our Completed Projects" },
                         { value: "faq", label: "Frequently Asked Questions" },
                         { value: "strip", label: "'Every kind of building' strip" },
                         { value: "sectors", label: "Where We Serve (building cards)" },
@@ -47,7 +49,8 @@ export default {
             ),
         ]),
         section("hero", "Hero (top banner)", [
-            image("home.hero.image", "Background image", img("photo-1585061743429-433d817a614a", 2400)),
+            image("home.hero.image", "Background image", "/images/hero/golden-lift.webp", "Wide photo. The text is on the left, so the lift should be on the right side."),
+            image("home.hero.mobileImage", "Background image on phones (optional)", "/images/hero/golden-lift-phone.webp", "Upright photo. Leave empty to use the image above."),
             select("home.hero.shade", "Photo brightness", [
                 { value: "light", label: "Bright (photo clearly visible)" },
                 { value: "medium", label: "Medium" },
@@ -55,8 +58,8 @@ export default {
             ], "light", "Choose a darker setting if the text is hard to read on your own photo."),
             select("home.hero.mobileFocus", "Part of the photo shown on phones", [
                 { value: "left", label: "Left" }, { value: "center", label: "Middle" }, { value: "right", label: "Right" },
-            ], "left"),
-            text("home.hero.imageAlt", "Image description (for accessibility)", "Two golden lift doors in a luxury lobby"),
+            ], "right", "Only used when there is no separate phone image."),
+            text("home.hero.imageAlt", "Image description (for accessibility)", "Open golden lift in a black marble lobby"),
             video("home.hero.video", "Background video (optional)", "", "Upload an .mp4 or paste a YouTube/Vimeo link. Leave empty to use the background image."),
             text("home.hero.badge", "Small badge above the heading", "Premium Elevator Solutions"),
             text("home.hero.line1", "Heading - line 1", "Elevating Buildings,"),
@@ -71,8 +74,6 @@ export default {
                 "Buttons",
                 [
                     { label: "Book a Free Site Survey", link: "/contact", style: "primary" },
-                    { label: "Customize Your Elevator", link: "/products", style: "outline" },
-                    { label: "Ask Our AI Assistant", link: "", style: "ghost" },
                 ],
                 [
                     it("label", "Label"),
@@ -97,13 +98,13 @@ export default {
                 { itemTitleKey: "label", itemLabel: "Highlight" }
             ),
         ]),
-        section("plan", "Plan Your Lift (enquiry form)", [
+        section("plan", "Customize Your Elevator (enquiry form)", [
             text("home.plan.eyebrow", "Small label", "Get In Touch"),
-            text("home.plan.title", "Heading", "Plan Your Lift"),
+            text("home.plan.title", "Heading", "Customize Your Elevator"),
             textarea(
                 "home.plan.subtitle",
                 "Subtitle",
-                "Tell us about your building and our engineers will call you with the right lift recommendation and a clear quotation — completely free."
+                "Choose the lift and the look you want, leave your details, and our engineers will call you with a clear quotation — completely free."
             ),
             image("home.plan.featuredImage", "Featured image", img("photo-1565417814737-6b4097de8a3a", 1400)),
             text("home.plan.featuredBadge", "Featured badge", "Featured"),
@@ -112,20 +113,28 @@ export default {
             text("home.plan.phoneLabel", "Phone card label", "Direct Line", "The phone number comes from Site Settings."),
             text("home.plan.emailLabel", "Email card label", "Email Inquiries", "The email comes from Site Settings."),
             text("home.plan.addressLabel", "Address card label", "Headquarters", "The address comes from Site Settings."),
-            text("home.plan.formTitle", "Form title", "Plan Your Elevator"),
+            text("home.plan.formTitle", "Form title", "Tell Us What You Want"),
             text("home.plan.formSubtitle", "Form subtitle", "Fill in the details below to receive a custom proposal."),
+            text("home.plan.typeLabel", "Lift type - label", "Lift Type"),
+            list("home.plan.types", "Lift types (drop-down)", ["Passenger Lift", "Capsule Lift", "Hospital Lift", "Cargo Lift", "Home Lift", "Car Parking Lift"].map((name) => ({ name })), [it("name", "Option")], { itemTitleKey: "name", itemLabel: "Option" }),
+            text("home.plan.finishLabel", "Cabin design - label", "Cabin Design"),
+            list("home.plan.finishes", "Cabin designs (drop-down)", ["Silver", "Gold", "Rose Gold", "Black", "Printed Glass", "Not sure yet"].map((name) => ({ name })), [it("name", "Option")], { itemTitleKey: "name", itemLabel: "Option" }),
+            text("home.plan.floorsLabel", "Floors - label", "Number of Floors"),
+            text("home.plan.choosePlaceholder", "Drop-down - placeholder", "Please choose"),
             text("home.plan.nameLabel", "Name - label", "Name"),
             text("home.plan.namePlaceholder", "Name - placeholder", "Your Full Name"),
             text("home.plan.phoneFieldLabel", "Phone - label", "Phone"),
-            text("home.plan.phonePlaceholder", "Phone - placeholder", "+0800-7777777"),
+            text("home.plan.phonePlaceholder", "Phone - placeholder", "01XXXXXXXXX"),
             text("home.plan.emailFieldLabel", "Email - label", "Email"),
             text("home.plan.emailPlaceholder", "Email - placeholder", "you@company.com"),
-            text("home.plan.locationLabel", "Location - label", "Project Location"),
-            text("home.plan.locationPlaceholder", "Location - placeholder", "Middle Badda, Dhaka"),
+            text("home.plan.locationLabel", "Location - label", "Address"),
+            text("home.plan.locationPlaceholder", "Location - placeholder", "Demra, Dhaka"),
             text("home.plan.messageLabel", "Message - label", "Message"),
-            text("home.plan.messagePlaceholder", "Message - placeholder", "Tell us about your project specifications, elevator capacity, floors, or custom requirements..."),
+            text("home.plan.messagePlaceholder", "Message - placeholder", "How would you like to customize your lift? Size, capacity, colour, lighting..."),
             text("home.plan.submitLabel", "Submit button label", "Submit Inquiry"),
             text("home.plan.thanks", "Thank-you message", "Thank you! Our team will contact you shortly."),
+            text("home.plan.assistantLabel", "Assistant button label", "Ask Our AI Assistant", "Shown under the form. Leave empty to hide it."),
+            url("home.plan.assistantLink", "Assistant button link", "", "Where the button goes, for example a chat page or https://wa.me/8801XXXXXXXXX."),
         ]),
         section("about", "About Section (also shown on the About page)", [
             text("home.about.eyebrow", "Small label", "Who We Are"),
@@ -177,9 +186,14 @@ export default {
             text("home.about.buttonLabel", "Button label", "Explore More"),
             url("home.about.buttonLink", "Button link", "/about"),
         ]),
-        section("range", "Our Lift Range (product carousel)", [
-            ...headingFields("home.range", "Our Lift Range", "Lifts for every building, every budget."),
-            text("home.range.buttonLabel", "Card button label", "Explore Range"),
+        section("range", "Our Lift Range (products)", [
+            ...headingFields("home.range", "Our Lift Range", "Every design shown with its cabin, door and details."),
+            text("home.range.buttonLabel", "Button under the products", "View Full Catalogue"),
+        ]),
+        section("projects", "Our Completed Projects", [
+            ...headingFields("home.projects", "Our Completed Projects", "Lifts we have installed and handed over."),
+            text("home.projects.count", "How many projects to show", "6", "A number. The projects come from Projects > Completed Projects. Until one is added there, the building cards (Where We Serve) are shown instead."),
+            text("home.projects.buttonLabel", "Button under the projects", "View All Projects"),
         ]),
         section("faq", "Frequently Asked Questions", [
             ...headingFields("home.faq", "Frequently Asked Questions", "Everything you might want to know before you call."),
@@ -255,7 +269,13 @@ export default {
             list(
                 "home.partners.items",
                 "Partners",
-                [],
+                [
+                    { name: "OTIS", logo: "/images/partners/otis.webp", link: "", show: "yes" },
+                    { name: "SRH Safe Reach", logo: "/images/partners/srh.webp", link: "", show: "yes" },
+                    { name: "KONE", logo: "/images/partners/kone.webp", link: "", show: "yes" },
+                    { name: "SIGMA", logo: "/images/partners/sigma.webp", link: "", show: "yes" },
+                    { name: "FUJI Elevator & Escalator", logo: "/images/partners/fuji.webp", link: "", show: "yes" },
+                ],
                 [
                     it("name", "Company name"),
                     it("logo", "Logo", "image"),

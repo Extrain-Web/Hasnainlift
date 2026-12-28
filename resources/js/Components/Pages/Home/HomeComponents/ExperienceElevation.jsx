@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useContent } from "../../../../content/ContentProvider";
-import { isOn } from "../../../../lib/content";
+import SmartLink from "../../../Shared/SmartLink";
+import { arr, isOn } from "../../../../lib/content";
 
 import submitInquiry from "../../../../lib/submitInquiry";
 
@@ -26,6 +27,9 @@ const Icon = ({ name, className = "h-4 w-4" }) => (
 const inputClass =
     "w-full rounded-xl border border-white/10 bg-white/[0.03] py-3 pr-4 pl-11 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-teal-400/60 focus:bg-white/[0.06] focus:ring-4 focus:ring-teal-400/10";
 
+const selectClass =
+    "w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-3 text-sm text-white outline-none transition focus:border-teal-400/60 focus:ring-4 focus:ring-teal-400/10";
+
 const ExperienceElevation = () => {
     const { c } = useContent();
     const contactInfo = [
@@ -39,6 +43,13 @@ const ExperienceElevation = () => {
         { name: "email", label: c("home.plan.emailFieldLabel"), type: "email", icon: "mail", placeholder: c("home.plan.emailPlaceholder") },
         { name: "location", label: c("home.plan.locationLabel"), type: "text", icon: "pin", placeholder: c("home.plan.locationPlaceholder") },
     ];
+    const choices = [
+        { name: "inquiryType", label: c("home.plan.typeLabel"), options: arr(c("home.plan.types")) },
+        { name: "finish", label: c("home.plan.finishLabel"), options: arr(c("home.plan.finishes")) },
+    ].map((field) => ({ ...field, options: field.options.map((o) => o.name).filter(Boolean) })).filter((field) => field.options.length);
+    const assistant = c("home.plan.assistantLabel");
+    const assistantLink = String(c("home.plan.assistantLink") ?? "").trim();
+    const assistantClass = "inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/20";
     const [submitted, setSubmitted] = useState(false);
 
     const [error, setError] = useState("");
@@ -59,7 +70,7 @@ const ExperienceElevation = () => {
 
     if (!isOn(c("home.plan.show"))) return null;
     return (
-        <section className="relative flex min-h-screen items-center overflow-hidden bg-slate-950 py-28 lg:h-screen lg:min-h-[760px] lg:pt-24 lg:pb-8">
+        <section className="relative overflow-hidden bg-slate-950 py-20 lg:py-24">
             {/* Ambient glows */}
             <div className="pointer-events-none absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-teal-500/10 blur-3xl" />
             <div className="pointer-events-none absolute -right-40 -bottom-40 h-[500px] w-[500px] rounded-full bg-amber-500/10 blur-3xl" />
@@ -125,6 +136,23 @@ const ExperienceElevation = () => {
                             <p className="mt-2 text-sm text-slate-400">{c("home.plan.formSubtitle")}</p>
 
                             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:mt-6 lg:gap-4">
+                                {choices.map((field) => (
+                                    <label key={field.name} className="block">
+                                        <span className="mb-2 block text-sm font-semibold text-slate-200">{field.label}</span>
+                                        <select name={field.name} defaultValue="" className={selectClass}>
+                                            <option value="">{c("home.plan.choosePlaceholder")}</option>
+                                            {field.options.map((option) => (
+                                                <option key={option} value={option}>
+                                                    {option}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </label>
+                                ))}
+                                <label className="block sm:col-span-2">
+                                    <span className="mb-2 block text-sm font-semibold text-slate-200">{c("home.plan.floorsLabel")}</span>
+                                    <input name="floors" type="number" min="1" max="500" inputMode="numeric" className={selectClass} />
+                                </label>
                                 {fields.map((field) => (
                                     <label key={field.name} className="block">
                                         <span className="mb-2 block text-sm font-semibold text-slate-200">
@@ -182,6 +210,20 @@ const ExperienceElevation = () => {
                         </form>
                     </div>
                 </div>
+
+                {assistant && (
+                    <div className="mt-10 text-center">
+                        {assistantLink ? (
+                            <SmartLink to={assistantLink} className={assistantClass}>
+                                <Icon name="message" /> {assistant}
+                            </SmartLink>
+                        ) : (
+                            <button type="button" className={assistantClass}>
+                                <Icon name="message" /> {assistant}
+                            </button>
+                        )}
+                    </div>
+                )}
             </div>
         </section>
     );

@@ -1,6 +1,9 @@
 // Sends an inquiry form to the Laravel backend. Returns { reference }.
 export default async function submitInquiry(form) {
     const data = Object.fromEntries(new FormData(form));
+    // The chosen cabin design is saved at the top of the message
+    if (data.finish) data.message = `Cabin design: ${data.finish}\n${data.message ?? ""}`.trim().slice(0, 1000);
+    delete data.finish;
     // Empty optional fields should not be sent
     Object.keys(data).forEach((key) => data[key] === "" && delete data[key]);
 

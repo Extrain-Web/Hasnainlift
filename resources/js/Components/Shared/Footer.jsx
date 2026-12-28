@@ -35,8 +35,8 @@ const Footer = () => {
                         <Link to="/" className="flex items-center gap-3">
                             <Logo full />
                         </Link>
-                        <p className="mt-5 max-w-xs text-slate-400">{c("global.company.tagline")}</p>
-                        <p className="mt-2 max-w-xs text-sm text-slate-500">{c("global.footer.description")}</p>
+                        {c("global.company.tagline") && <p className="mt-5 max-w-xs text-slate-400">{c("global.company.tagline")}</p>}
+                        <p className="mt-4 max-w-xs text-sm text-slate-500">{c("global.footer.description")}</p>
                     </Reveal>
 
                     {/* Navigation */}

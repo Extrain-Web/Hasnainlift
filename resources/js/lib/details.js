@@ -1,5 +1,5 @@
 // Addresses of the product and service detail pages: "Capsule Lift" -> /products/capsule-lift
-import { arr, isVisible, lines } from "./content";
+import { arr, isOn, isVisible, lines } from "./content";
 
 export const slugify = (value) =>
     String(value ?? "")
@@ -23,6 +23,9 @@ const withPaths = (items, nameKey, base) => {
 
 export const productList = (c) => withPaths(arr(c("products.items")), "name", "/products");
 export const serviceList = (c) => withPaths(arr(c("services.offer.items")), "title", "/services");
+
+export const completedProjects = (c) =>
+    isOn(c("projects.completed.show")) ? arr(c("projects.completed.items")).filter((p) => isVisible(p.show) && (p.name || p.image)) : [];
 
 // "Capacity: 6 persons" per line -> [{ label, value }]
 export const specRows = (value) =>

@@ -11,8 +11,8 @@ export default {
             image("global.company.logo", "Company logo (small, for the header)", "/images/brand/logo-mark.svg", "The emblem without text. A PNG or SVG with a transparent background looks best."),
             image("global.company.logoFull", "Full logo (footer and catalogues)", "/images/brand/logo.svg", "The complete logo with name and slogan. Leave empty to use the small logo there too."),
             toggle("global.company.logoWithName", "Show the company name next to the logo", "yes", "Turn off when the logo image already contains the name."),
-            text("global.company.tagline", "Brand tagline", "Elevating Luxury. Redefining Motion.", "Shown in the footer under the logo."),
-            text("global.company.logoSubtitle", "Small subtitle under the logo (header)", "Elevating Excellence"),
+            text("global.company.tagline", "Brand tagline", "", "Shown in the footer under the logo. The full logo already contains the slogan, so this can stay empty."),
+            text("global.company.logoSubtitle", "Small subtitle under the logo (header)", "Choose Right Rise Bright"),
             text("global.company.fallbackTitle", "Default browser-tab title", "Premium Elevator Solutions in Bangladesh", "Used on the Home page when its SEO title is empty."),
         ]),
         section("contact", "Contact Details", [
@@ -21,8 +21,8 @@ export default {
             text("global.contact.emergencyPhone", "Emergency phone (as displayed)", "+0800-7777777"),
             text("global.contact.emergencyLink", "Emergency phone link", "tel:+08007777777"),
             text("global.contact.email", "Email", "hasnainlift.bd@gmail.com"),
-            text("global.contact.address", "Head office address", "PRAN Center, 105 Middle Badda, Dhaka-1212"),
-            text("global.contact.mapQuery", "Map search query", "PRAN Center, 105 Middle Badda, Dhaka", "Address Google Maps should search for (head office map)."),
+            text("global.contact.address", "Head office address", "Eastern Housing, Demra, Dhaka"),
+            text("global.contact.mapQuery", "Map search query", "Eastern Housing, Demra, Dhaka", "Address Google Maps should search for (head office map)."),
         ]),
         section("social", "Social Media", [
             list(
