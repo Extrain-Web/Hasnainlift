@@ -2,17 +2,20 @@ import { showToggle, img, text, list, it, itList, section, heroSection, seoSecti
 
 const P_HELP = "Products marked 'Show on Home page' also appear in the Home page 'Our Catalogue' section.";
 
+// Browsers keep /images for a week: raise the number after replacing pictures that keep their name
+const V = "?v=2";
+
 // specs: "Label: value" lines, shown on the card
 const p = (code, name, category, picture, specs, featured = "no", door = "", views = "") => ({
     code,
     name,
     category,
     description: "",
-    image: picture.startsWith("photo-") ? img(picture, 900) : `/images/products/${picture}.webp`,
+    image: picture.startsWith("photo-") ? img(picture, 900) : `/images/products/${picture}.webp${V}`,
     // Cut-away pictures: whole cabin from the corner, and straight in
-    cornerImage: views && `/images/products/${views}-corner.webp`,
-    insideImage: views && `/images/products/${views}-inside.webp`,
-    doorImage: door && `/images/products/door-${door}.webp`,
+    cornerImage: views && `/images/products/${views}-corner.webp${V}`,
+    insideImage: views && `/images/products/${views}-inside.webp${V}`,
+    doorImage: door && `/images/products/door-${door}.webp${V}`,
     specs: specs.join("\n"),
     featured,
     visible: "yes",

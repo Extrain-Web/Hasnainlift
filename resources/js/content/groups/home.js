@@ -108,7 +108,7 @@ export default {
                 "Subtitle",
                 "Choose the lift and the look you want, leave your details, and our engineers will call you with a clear quotation — completely free."
             ),
-            image("home.plan.featuredImage", "Featured image", "/images/products/hlc-26.webp"),
+            image("home.plan.featuredImage", "Featured image", "/images/products/customize-cabin.webp"),
             text("home.plan.featuredTitle", "Featured title", "Your Cabin, Your Choice"),
             text("home.plan.featuredText", "Featured text", "Walls, ceiling, handrail, floor and door made in the design you pick."),
             text("home.plan.phoneLabel", "Phone card label", "Direct Line", "The phone number comes from Site Settings."),
