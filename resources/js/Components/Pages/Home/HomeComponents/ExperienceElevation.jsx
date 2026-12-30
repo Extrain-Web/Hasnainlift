@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useContent } from "../../../../content/ContentProvider";
+import ClassicHeading from "../../../Shared/ClassicHeading";
 import SmartLink from "../../../Shared/SmartLink";
 import { arr, isOn } from "../../../../lib/content";
 
@@ -25,10 +26,8 @@ const Icon = ({ name, className = "h-4 w-4" }) => (
 );
 
 const inputClass =
-    "w-full rounded-xl border border-white/10 bg-white/[0.03] py-3 pr-4 pl-11 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-teal-400/60 focus:bg-white/[0.06] focus:ring-4 focus:ring-teal-400/10";
-
-const selectClass =
-    "w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-3 text-sm text-white outline-none transition focus:border-teal-400/60 focus:ring-4 focus:ring-teal-400/10";
+    "w-full rounded-sm border border-slate-400 bg-white px-4 py-3 text-base text-ink placeholder:text-slate-500 outline-none transition-colors focus:border-ink focus:ring-1 focus:ring-ink";
+const labelClass = "mb-1.5 block text-sm font-medium text-ink";
 
 const ExperienceElevation = () => {
     const { c } = useContent();
@@ -49,7 +48,7 @@ const ExperienceElevation = () => {
     ].map((field) => ({ ...field, options: field.options.map((o) => o.name).filter(Boolean) })).filter((field) => field.options.length);
     const assistant = c("home.plan.assistantLabel");
     const assistantLink = String(c("home.plan.assistantLink") ?? "").trim();
-    const assistantClass = "inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/20";
+    const assistantClass = "inline-flex items-center gap-2 rounded-sm border border-ink px-7 py-3.5 text-base font-medium text-ink transition-colors hover:bg-ink hover:text-white";
     const [submitted, setSubmitted] = useState(false);
 
     const [error, setError] = useState("");
@@ -70,145 +69,88 @@ const ExperienceElevation = () => {
 
     if (!isOn(c("home.plan.show"))) return null;
     return (
-        <section className="relative overflow-hidden bg-slate-950 py-20 lg:py-24">
-            {/* Ambient glows */}
-            <div className="pointer-events-none absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-teal-500/10 blur-3xl" />
-            <div className="pointer-events-none absolute -right-40 -bottom-40 h-[500px] w-[500px] rounded-full bg-amber-500/10 blur-3xl" />
+        <section className="border-t border-line bg-paper py-20 lg:py-24">
+            <div className="mx-auto w-full max-w-site px-5 sm:px-10 lg:px-16 xl:px-24">
+                <ClassicHeading eyebrow={c("home.plan.eyebrow")} title={c("home.plan.title")} subtitle={c("home.plan.subtitle")} />
 
-            <div className="relative mx-auto w-full max-w-site px-5 sm:px-10 lg:px-16 xl:px-24">
-                {/* Heading */}
-                <div className="mx-auto max-w-2xl text-center">
-                    <span className="text-xs font-semibold uppercase tracking-[0.35em] text-amber-400">{c("home.plan.eyebrow")}</span>
-                    <h2 className="mt-3 bg-gradient-to-r from-teal-300 via-teal-400 to-amber-300 bg-clip-text text-4xl font-semibold tracking-[0.08em] text-transparent uppercase sm:text-5xl lg:text-[2.75rem]">
-                        {c("home.plan.title")}
-                    </h2>
-                    <p className="mt-3 text-base text-slate-400 sm:text-lg">{c("home.plan.subtitle")}</p>
-                    <div className="mx-auto mt-4 h-px w-24 bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
-                </div>
-
-                <div className="mt-12 grid gap-8 lg:mt-8 lg:grid-cols-2 lg:gap-10">
-                    {/* Left: showcase + contact info */}
-                    <div className="flex flex-col gap-5 lg:gap-3">
-                        <div className="group relative h-72 overflow-hidden rounded-3xl border border-white/10 shadow-2xl shadow-black/40 sm:h-80 lg:h-auto lg:min-h-52 lg:flex-1">
-                            <img
-                                src={c("home.plan.featuredImage")}
-                                alt={c("home.plan.featuredTitle")}
-                                className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent" />
-                            <span className="absolute top-5 left-5 rounded-full border border-white/20 bg-black/40 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.25em] text-white backdrop-blur-md">
-                                {c("home.plan.featuredBadge")}
-                            </span>
-                            <div className="absolute right-6 bottom-6 left-6">
-                                <h3 className="text-2xl font-semibold tracking-[0.1em] text-white uppercase">{c("home.plan.featuredTitle")}</h3>
-                                <p className="mt-1 text-sm text-slate-300">{c("home.plan.featuredText")}</p>
-                            </div>
+                <div className="mt-12 grid border border-line bg-white lg:grid-cols-[5fr_7fr]">
+                    {/* Left: picture + contact details */}
+                    <div className="flex flex-col border-b border-line lg:border-r lg:border-b-0">
+                        <img src={c("home.plan.featuredImage")} alt={c("home.plan.featuredTitle")} loading="lazy" className="h-64 w-full object-cover lg:h-auto lg:min-h-64 lg:flex-1 lg:basis-0" />
+                        <div className="p-6 sm:p-8">
+                            <h3 className="font-classic text-xl font-semibold text-ink">{c("home.plan.featuredTitle")}</h3>
+                            <p className="mt-1 text-sm leading-relaxed text-slate-600">{c("home.plan.featuredText")}</p>
+                            <ul className="mt-5 divide-y divide-line border-t border-line">
+                                {contactInfo.map((item) => {
+                                    const Wrapper = item.href ? "a" : "div";
+                                    return (
+                                        <li key={item.label}>
+                                            <Wrapper href={item.href} className={`flex items-start gap-3 py-3 text-ink ${item.href ? "hover:text-gold" : ""}`}>
+                                                <Icon name={item.icon} className="mt-1 h-4 w-4 shrink-0 text-gold" />
+                                                <span className="min-w-0">
+                                                    <span className="block text-sm text-slate-500">{item.label}</span>
+                                                    <span className="block text-base break-words">{item.value}</span>
+                                                </span>
+                                            </Wrapper>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
                         </div>
-
-                        {contactInfo.map((item) => {
-                            const Wrapper = item.href ? "a" : "div";
-                            return (
-                                <Wrapper
-                                    key={item.label}
-                                    href={item.href}
-                                    className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:-translate-y-0.5 hover:border-teal-400/40 hover:bg-white/[0.06] lg:p-3"
-                                >
-                                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-500/10 text-teal-300 ring-1 ring-teal-400/20 transition group-hover:bg-teal-500 group-hover:text-white">
-                                        <Icon name={item.icon} className="h-5 w-5" />
-                                    </span>
-                                    <span className="min-w-0">
-                                        <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">
-                                            {item.label}
-                                        </span>
-                                        <span className="mt-0.5 block truncate text-sm font-semibold text-white sm:text-base">
-                                            {item.value}
-                                        </span>
-                                    </span>
-                                </Wrapper>
-                            );
-                        })}
                     </div>
 
                     {/* Right: form */}
-                    <div className="relative rounded-3xl bg-gradient-to-br from-amber-400/40 via-white/10 to-teal-400/30 p-px shadow-2xl shadow-black/40">
-                        <form onSubmit={handleSubmit} className="h-full rounded-3xl bg-slate-900/95 p-7 backdrop-blur-xl sm:p-10 lg:p-8">
-                            <h3 className="text-2xl font-semibold tracking-[0.08em] text-white uppercase">{c("home.plan.formTitle")}</h3>
-                            <p className="mt-2 text-sm text-slate-400">{c("home.plan.formSubtitle")}</p>
+                    <form onSubmit={handleSubmit} className="p-6 sm:p-10">
+                        <h3 className="font-classic text-2xl font-semibold text-ink">{c("home.plan.formTitle")}</h3>
+                        <p className="mt-2 text-base text-slate-600">{c("home.plan.formSubtitle")}</p>
 
-                            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:mt-6 lg:gap-4">
-                                {choices.map((field) => (
-                                    <label key={field.name} className="block">
-                                        <span className="mb-2 block text-sm font-semibold text-slate-200">{field.label}</span>
-                                        <select name={field.name} defaultValue="" className={selectClass}>
-                                            <option value="">{c("home.plan.choosePlaceholder")}</option>
-                                            {field.options.map((option) => (
-                                                <option key={option} value={option}>
-                                                    {option}
-                                                </option>
-                                            ))}
-                                        </select>
-                                    </label>
-                                ))}
-                                <label className="block sm:col-span-2">
-                                    <span className="mb-2 block text-sm font-semibold text-slate-200">{c("home.plan.floorsLabel")}</span>
-                                    <input name="floors" type="number" min="1" max="500" inputMode="numeric" className={selectClass} />
+                        <div className="mt-7 grid gap-5 sm:grid-cols-2">
+                            {choices.map((field) => (
+                                <label key={field.name} className="block">
+                                    <span className={labelClass}>{field.label}</span>
+                                    <select name={field.name} defaultValue="" className={inputClass}>
+                                        <option value="">{c("home.plan.choosePlaceholder")}</option>
+                                        {field.options.map((option) => (
+                                            <option key={option} value={option}>
+                                                {option}
+                                            </option>
+                                        ))}
+                                    </select>
                                 </label>
-                                {fields.map((field) => (
-                                    <label key={field.name} className="block">
-                                        <span className="mb-2 block text-sm font-semibold text-slate-200">
-                                            {field.label} <span className="text-amber-400">*</span>
-                                        </span>
-                                        <span className="relative block">
-                                            <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-slate-500">
-                                                <Icon name={field.icon} />
-                                            </span>
-                                            <input
-                                                required
-                                                name={field.name}
-                                                type={field.type}
-                                                placeholder={field.placeholder}
-                                                className={inputClass}
-                                            />
-                                        </span>
-                                    </label>
-                                ))}
-
-                                <label className="block sm:col-span-2">
-                                    <span className="mb-2 block text-sm font-semibold text-slate-200">{c("home.plan.messageLabel")}</span>
-                                    <span className="relative block">
-                                        <span className="pointer-events-none absolute top-4 left-4 text-slate-500">
-                                            <Icon name="message" />
-                                        </span>
-                                        <textarea
-                                            name="message"
-                                            rows="3"
-                                            placeholder={c("home.plan.messagePlaceholder")}
-                                            className={`${inputClass} resize-none`}
-                                        />
+                            ))}
+                            <label className="block sm:col-span-2">
+                                <span className={labelClass}>{c("home.plan.floorsLabel")}</span>
+                                <input name="floors" type="number" min="1" max="500" inputMode="numeric" className={inputClass} />
+                            </label>
+                            {fields.map((field) => (
+                                <label key={field.name} className="block">
+                                    <span className={labelClass}>
+                                        {field.label} <span className="text-red-700">*</span>
                                     </span>
+                                    <input required name={field.name} type={field.type} placeholder={field.placeholder} className={inputClass} />
                                 </label>
-                            </div>
+                            ))}
+                            <label className="block sm:col-span-2">
+                                <span className={labelClass}>{c("home.plan.messageLabel")}</span>
+                                <textarea name="message" rows="3" placeholder={c("home.plan.messagePlaceholder")} className={`${inputClass} resize-y`} />
+                            </label>
+                        </div>
 
-                            <button
-                                type="submit"
-                                className="group mt-8 flex w-full lg:mt-6 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 py-4 text-sm font-bold tracking-[0.2em] text-slate-950 uppercase shadow-lg shadow-amber-500/25 transition hover:-translate-y-0.5 hover:shadow-amber-500/40"
-                            >
-                                {c("home.plan.submitLabel")}
-                                <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1" />
-                            </button>
+                        <button type="submit" className="mt-7 inline-flex w-full items-center justify-center rounded-sm bg-ink px-8 py-3.5 text-base font-medium text-white transition-colors hover:bg-slate-700 sm:w-auto">
+                            {c("home.plan.submitLabel")}
+                        </button>
 
-                            {error && (
-                                <p role="alert" className="mt-4 text-center text-sm font-medium text-red-400">
-                                    {error}
-                                </p>
-                            )}
-                            {submitted && (
-                                <p className="mt-4 flex items-center justify-center gap-2 text-sm font-medium text-teal-300">
-                                    <Icon name="check" /> {c("home.plan.thanks")}
-                                </p>
-                            )}
-                        </form>
-                    </div>
+                        {error && (
+                            <p role="alert" className="mt-4 text-sm font-medium text-red-700">
+                                {error}
+                            </p>
+                        )}
+                        {submitted && (
+                            <p role="status" className="mt-4 flex items-center gap-2 text-sm font-medium text-green-800">
+                                <Icon name="check" /> {c("home.plan.thanks")}
+                            </p>
+                        )}
+                    </form>
                 </div>
 
                 {assistant && (

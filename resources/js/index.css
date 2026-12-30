@@ -6,6 +6,13 @@
   /* Secondary font (headings) — use with the `font-heading` class */
   --font-heading: "Poppins", ui-sans-serif, system-ui, sans-serif;
 
+  /* Classic light design (home page): serif headings, dark ink, light paper, thin lines */
+  --font-classic: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --color-ink: #101c2e;
+  --color-paper: #f4f5f7;
+  --color-line: #dce0e6;
+  --color-gold: #86611d;
+
   /* Site content width — use with the `max-w-site` class */
   --container-site: 1440px;
 

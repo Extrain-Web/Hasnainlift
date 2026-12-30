@@ -45,7 +45,7 @@ const AdPopup = () => {
 
     if (!open || !enabled) return null;
     // If the image cannot be loaded, no empty box is left on the screen
-    const picture = <img src={image} alt={title || "Advertisement"} onError={close} className="block max-h-[78vh] w-auto max-w-full rounded-2xl" />;
+    const picture = <img src={image} alt={title || "Advertisement"} onError={close} className="block max-h-[78vh] w-auto max-w-full" />;
 
     return (
         <div role="dialog" aria-modal="true" aria-label={title || "Advertisement"} onClick={close} className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-5">
@@ -62,7 +62,7 @@ const AdPopup = () => {
                     type="button"
                     aria-label="Close"
                     onClick={close}
-                    className="absolute -top-3 -right-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-950 shadow-lg"
+                    className="absolute -top-3 -right-3 flex h-11 w-11 items-center justify-center rounded-sm bg-white text-slate-950 shadow-lg"
                 >
                     <Icon name="x" className="h-5 w-5" />
                 </button>

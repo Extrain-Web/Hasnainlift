@@ -79,7 +79,7 @@ export default {
                     cabin("HLC-23", "Rose Gold Hairline", "Gold & Rose Gold Cabin", "Rose gold mirror sides, rose gold hairline centre", "Rose gold mirror with five LED spotlights", "yes"),
                     cabin("HLC-24", "Black Hairline", "Black Cabin", "Black hairline stainless steel", "Black mirror with five LED spotlights"),
                     cabin("HLC-27", "Black Walnut", "Black Cabin", "Black hairline steel sides, walnut slat centre", "Black mirror with LED light strips", "yes"),
-                    cabin("HLC-25", "Silver Black Marble", "Printed Glass Cabin", "Hairline steel sides, black marble print on tempered glass", PANEL),
+                    cabin("HLC-25", "Silver Black Marble", "Printed Glass Cabin", "Hairline steel sides, black marble print on tempered glass", PANEL, "yes"),
                     cabin("HLC-26", "Silver Blue Marble", "Printed Glass Cabin", "Hairline steel sides, blue marble print on tempered glass", PANEL, "yes"),
                     p("HLP-01", "Round Capsule Lift", "Capsule Lift", "photo-1565417814737-6b4097de8a3a", ["Car cover: Painted steel in your colour", "Viewing wall: Laminated safety glass", "Ceiling: Round light with downlights", "Handrail: Stainless steel tube", "Floor: PVC"], "yes"),
                     p("HLP-02", "Square Capsule Lift", "Capsule Lift", "photo-1566096650255-98ba2641071e", ["Car cover: Painted steel with decorative lighting", "Viewing wall: Laminated safety glass", "Ceiling: Mirror steel with acrylic light", "Handrail: Stainless steel tube", "Floor: PVC"]),

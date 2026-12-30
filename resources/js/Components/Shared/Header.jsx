@@ -25,13 +25,13 @@ const Header = () => {
             isActive ? "text-amber-400" : "text-white/85 hover:text-white"
         }`;
 
-    const mobileClass = "rounded-lg px-4 py-3 text-base font-normal capitalize";
+    const mobileClass = "rounded-sm px-4 py-3 text-base font-normal capitalize";
 
     return (
         <header
-            className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+            className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
                 scrolled || menuOpen
-                    ? "bg-slate-950/85 py-3 shadow-lg shadow-black/20 backdrop-blur-xl"
+                    ? "border-b border-white/10 bg-slate-950 py-3"
                     : "bg-gradient-to-b from-black/60 to-transparent py-5"
             }`}
         >
@@ -61,7 +61,7 @@ const Header = () => {
                     {isOn(c("global.header.ctaShow")) && (
                     <SmartLink
                         to={c("global.header.ctaLink")}
-                        className="hidden items-center gap-2 whitespace-nowrap rounded-full bg-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/30 transition hover:bg-amber-400 md:flex"
+                        className="hidden items-center gap-2 whitespace-nowrap rounded-sm bg-amber-500 px-5 py-2.5 text-sm font-medium text-slate-950 transition-colors hover:bg-amber-400 md:flex"
                     >
                         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
                             <path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.1 9.9a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z" />
@@ -75,7 +75,7 @@ const Header = () => {
                         type="button"
                         aria-label="Toggle menu"
                         onClick={() => setMenuOpen(!menuOpen)}
-                        className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-white xl:hidden"
+                        className="flex h-10 w-10 items-center justify-center rounded-sm border border-white/30 text-white xl:hidden"
                     >
                         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                             {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -86,7 +86,7 @@ const Header = () => {
 
             {/* Mobile nav */}
             {menuOpen && (
-                <nav className="mx-5 mt-3 flex flex-col gap-1 rounded-2xl border border-white/10 bg-slate-900/95 p-4 xl:hidden">
+                <nav className="mx-5 mt-3 flex flex-col gap-1 rounded-sm border border-white/10 bg-slate-900 p-4 xl:hidden">
                     {navItems.map((item, i) =>
                         item.link.startsWith("/") ? (
                             <NavLink

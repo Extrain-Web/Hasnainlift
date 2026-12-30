@@ -21,13 +21,7 @@ const Footer = () => {
     const developer = c("global.footer.developerName");
 
     return (
-        <footer className="relative overflow-hidden border-t border-white/10 bg-black">
-            {/* Big faded brand text in the background */}
-            <p className="pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2 font-heading text-[18vw] leading-none font-black whitespace-nowrap text-white/[0.03] select-none">
-                {String(name).toUpperCase()}
-            </p>
-            <div className="pointer-events-none absolute -top-32 left-1/2 h-64 w-[700px] -translate-x-1/2 rounded-full bg-teal-500/10 blur-3xl" />
-
+        <footer className="border-t border-white/10 bg-slate-950">
             <div className="relative mx-auto w-full max-w-site px-5 pt-20 pb-8 sm:px-10 lg:px-16 xl:px-24">
                 <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.3fr_1fr]">
                     {/* Brand */}
@@ -36,12 +30,12 @@ const Footer = () => {
                             <Logo full />
                         </Link>
                         {c("global.company.tagline") && <p className="mt-5 max-w-xs text-slate-400">{c("global.company.tagline")}</p>}
-                        <p className="mt-4 max-w-xs text-sm text-slate-500">{c("global.footer.description")}</p>
+                        <p className="mt-4 max-w-xs text-sm text-slate-400">{c("global.footer.description")}</p>
                     </Reveal>
 
                     {/* Navigation */}
                     <Reveal delay={100}>
-                        <h4 className="text-xs font-semibold tracking-[0.3em] text-amber-500 uppercase">{c("global.footer.navTitle")}</h4>
+                        <h4 className="font-classic text-lg font-semibold text-white">{c("global.footer.navTitle")}</h4>
                         <ul className="mt-6 space-y-3">
                             {navigation.map((item) => (
                                 <li key={`${item.label}-${item.link}`}>
@@ -49,7 +43,6 @@ const Footer = () => {
                                         to={item.link}
                                         className="group inline-flex items-center gap-2 text-slate-300 transition hover:text-white"
                                     >
-                                        <span className="h-px w-0 bg-amber-400 transition-all duration-300 group-hover:w-4" />
                                         {item.label}
                                     </SmartLink>
                                 </li>
@@ -59,12 +52,12 @@ const Footer = () => {
 
                     {/* Connect */}
                     <Reveal delay={200}>
-                        <h4 className="text-xs font-semibold tracking-[0.3em] text-amber-500 uppercase">{c("global.footer.connectTitle")}</h4>
+                        <h4 className="font-classic text-lg font-semibold text-white">{c("global.footer.connectTitle")}</h4>
                         <ul className="mt-6 space-y-4">
                             {contacts.map((item) => {
                                 const content = (
                                     <>
-                                        <Icon name={item.icon} className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />
+                                        <Icon name={item.icon} className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
                                         <span>{item.text}</span>
                                     </>
                                 );
@@ -85,7 +78,7 @@ const Footer = () => {
 
                     {/* Social */}
                     <Reveal delay={300}>
-                        <h4 className="text-xs font-semibold tracking-[0.3em] text-amber-500 uppercase">{c("global.footer.socialTitle")}</h4>
+                        <h4 className="font-classic text-lg font-semibold text-white">{c("global.footer.socialTitle")}</h4>
                         <div className="mt-6 flex flex-wrap gap-3">
                             {socials.map((item) => (
                                 <a
@@ -94,7 +87,7 @@ const Footer = () => {
                                     target="_blank"
                                     rel="noreferrer"
                                     aria-label={item.label}
-                                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-slate-300 transition duration-300 hover:-translate-y-1 hover:border-amber-400 hover:bg-amber-500 hover:text-slate-950"
+                                    className="flex h-11 w-11 items-center justify-center rounded-sm border border-white/20 text-slate-300 transition-colors hover:border-amber-400 hover:text-amber-400"
                                 >
                                     <Icon name={item.icon} className="h-4 w-4" />
                                 </a>
@@ -104,7 +97,7 @@ const Footer = () => {
                 </div>
 
                 {/* Bottom bar */}
-                <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs tracking-[0.15em] text-slate-500 uppercase sm:flex-row">
+                <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-sm text-slate-400 sm:flex-row">
                     <p>
                         © {year} {name}. {c("global.footer.copyright")}
                         {developer && (
@@ -127,7 +120,7 @@ const Footer = () => {
                         className="group flex items-center gap-3 text-slate-400 transition hover:text-white"
                     >
                         {c("global.footer.topLabel")}
-                        <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 transition group-hover:-translate-y-1 group-hover:border-amber-400 group-hover:text-amber-400">
+                        <span className="flex h-9 w-9 items-center justify-center rounded-sm border border-white/20 transition-colors group-hover:border-amber-400 group-hover:text-amber-400">
                             <Icon name="up" />
                         </span>
                     </button>
