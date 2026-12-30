@@ -108,6 +108,8 @@ const AboutSection = ({ showKey = "home.about.show" }) => {
                                     key={phase.image}
                                     src={phase.image}
                                     alt={phase.title ?? ""}
+                                    loading="lazy"
+                                    decoding="async"
                                     className="animate-fade-in absolute inset-0 h-full w-full object-cover"
                                 />
                                 )}
