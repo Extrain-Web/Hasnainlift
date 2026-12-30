@@ -1,14 +1,17 @@
 import { showToggle, img, text, list, it, itList, section, heroSection, seoSection, ctaSection } from "../helpers";
 
-const P_HELP = "Products marked 'Show on Home page' also appear in the Home page 'Our Lift Range' section.";
+const P_HELP = "Products marked 'Show on Home page' also appear in the Home page 'Our Catalogue' section.";
 
 // specs: "Label: value" lines, shown on the card
-const p = (code, name, category, picture, specs, featured = "no", door = "") => ({
+const p = (code, name, category, picture, specs, featured = "no", door = "", views = "") => ({
     code,
     name,
     category,
     description: "",
     image: picture.startsWith("photo-") ? img(picture, 900) : `/images/products/${picture}.webp`,
+    // Cut-away pictures: whole cabin from the corner, and straight in
+    cornerImage: views && `/images/products/${views}-corner.webp`,
+    insideImage: views && `/images/products/${views}-inside.webp`,
     doorImage: door && `/images/products/door-${door}.webp`,
     specs: specs.join("\n"),
     featured,
@@ -19,9 +22,10 @@ const p = (code, name, category, picture, specs, featured = "no", door = "") => 
 const HANDRAIL = "Handrail: Flat stainless steel (other types available)";
 const FLOOR = "Floor: PVC (other designs available)";
 // The door of each cabin design: same colour and pattern as the cabin
-const DOORS = { "HLC-02": "wave", "HLC-04": "honeycomb", "HLC-07": "chevron", "HLC-09": "brick", "HLC-10": "horizon", "HLC-11": "diamond", "HLC-17": "gold", "HLC-23": "rose-gold", "HLC-24": "black", "HLC-27": "black" };
-const cabin = (code, name, category, wall, ceiling, featured) =>
-    p(code, name, category, code.toLowerCase(), [`Wall: ${wall}`, `Ceiling: ${ceiling}`, HANDRAIL, FLOOR], featured, DOORS[code] ?? "silver");
+const DOORS = { "hlc-02": "wave", "hlc-04": "honeycomb", "hlc-07": "chevron", "hlc-09": "brick", "hlc-10": "horizon", "hlc-11": "diamond", "hlc-17": "gold", "hlc-23": "rose-gold", "hlc-24": "black", "hlc-27": "black" };
+// picture = start of the picture file names, it does not have to match the model number
+const cabin = (code, picture, name, category, wall, ceiling, featured = "yes") =>
+    p(code, name, category, picture, [`Wall: ${wall}`, `Ceiling: ${ceiling}`, HANDRAIL, FLOOR], featured, DOORS[picture] ?? "silver", picture);
 
 const PANEL = "Mirror steel frame, light panel in the middle, downlights on both sides";
 const SPOTS = "Mirror steel with five LED spotlights";
@@ -67,24 +71,24 @@ export default {
                 "products.items",
                 "Products",
                 [
-                    cabin("HLC-02", "Silver Wave", "Silver Cabin", "Hairline steel sides, mirror steel centre with etched wave lines", PANEL),
-                    cabin("HLC-04", "Silver Honeycomb", "Silver Cabin", "Hairline steel sides, mirror steel centre with etched honeycomb", PANEL),
-                    cabin("HLC-07", "Silver Chevron", "Silver Cabin", "Hairline steel sides, mirror steel centre with etched chevrons", PANEL),
-                    cabin("HLC-09", "Silver Brick", "Silver Cabin", "Hairline steel sides, mirror steel centre with etched brick pattern", SPOTS),
-                    cabin("HLC-10", "Silver Horizon", "Silver Cabin", "Hairline steel sides, mirror steel centre with etched horizontal lines", "Mirror steel with nine square light panels"),
-                    cabin("HLC-11", "Silver Diamond", "Silver Cabin", "Hairline steel sides, mirror steel centre with etched diamond", SPOTS, "yes"),
-                    cabin("HLC-15", "Silver Mirror", "Silver Cabin", "Hairline steel sides, plain mirror steel centre", PANEL),
-                    cabin("HLC-16", "Silver Black Line", "Silver Cabin", "Hairline steel with vertical black strips", SPOTS),
-                    cabin("HLC-17", "Golden Diamond", "Gold & Rose Gold Cabin", "Gold hairline steel sides, gold mirror centre with etched diamonds", "Gold mirror frame, light panel in the middle, downlights on both sides", "yes"),
-                    cabin("HLC-23", "Rose Gold Hairline", "Gold & Rose Gold Cabin", "Rose gold mirror sides, rose gold hairline centre", "Rose gold mirror with five LED spotlights", "yes"),
-                    cabin("HLC-24", "Black Hairline", "Black Cabin", "Black hairline stainless steel", "Black mirror with five LED spotlights"),
-                    cabin("HLC-27", "Black Walnut", "Black Cabin", "Black hairline steel sides, walnut slat centre", "Black mirror with LED light strips", "yes"),
-                    cabin("HLC-25", "Silver Black Marble", "Printed Glass Cabin", "Hairline steel sides, black marble print on tempered glass", PANEL, "yes"),
-                    cabin("HLC-26", "Silver Blue Marble", "Printed Glass Cabin", "Hairline steel sides, blue marble print on tempered glass", PANEL, "yes"),
+                    cabin("HL-01", "hlc-17", "Golden Diamond", "Gold & Rose Gold Cabin", "Gold hairline steel sides, gold mirror centre with etched diamonds", "Gold mirror frame, light panel in the middle, downlights on both sides"),
+                    cabin("HL-02", "hlc-23", "Rose Gold Hairline", "Gold & Rose Gold Cabin", "Rose gold mirror sides, rose gold hairline centre", "Rose gold mirror with five LED spotlights"),
+                    cabin("HL-03", "hlc-26", "Silver Blue Marble", "Printed Glass Cabin", "Hairline steel sides, blue marble print on tempered glass", PANEL),
+                    cabin("HL-04", "hlc-27", "Black Walnut", "Black Cabin", "Black hairline steel sides, walnut slat centre", "Black mirror with LED light strips"),
+                    cabin("HL-05", "hlc-25", "Silver Black Marble", "Printed Glass Cabin", "Hairline steel sides, black marble print on tempered glass", PANEL),
+                    cabin("HL-06", "hlc-24", "Black Hairline", "Black Cabin", "Black hairline stainless steel", "Black mirror with five LED spotlights"),
+                    cabin("HL-07", "hlc-02", "Silver Wave", "Silver Cabin", "Hairline steel sides, mirror steel centre with etched wave lines", PANEL),
+                    cabin("HL-08", "hlc-04", "Silver Honeycomb", "Silver Cabin", "Hairline steel sides, mirror steel centre with etched honeycomb", PANEL),
+                    cabin("HL-09", "hlc-07", "Silver Chevron", "Silver Cabin", "Hairline steel sides, mirror steel centre with etched chevrons", PANEL),
+                    cabin("HL-10", "hlc-09", "Silver Brick", "Silver Cabin", "Hairline steel sides, mirror steel centre with etched brick pattern", SPOTS),
+                    cabin("HL-11", "hlc-10", "Silver Horizon", "Silver Cabin", "Hairline steel sides, mirror steel centre with etched horizontal lines", "Mirror steel with nine square light panels"),
+                    cabin("HL-12", "hlc-11", "Silver Diamond", "Silver Cabin", "Hairline steel sides, mirror steel centre with etched diamond", SPOTS),
+                    cabin("HL-13", "hlc-15", "Silver Mirror", "Silver Cabin", "Hairline steel sides, plain mirror steel centre", PANEL),
+                    cabin("HL-14", "hlc-16", "Silver Black Line", "Silver Cabin", "Hairline steel with vertical black strips", SPOTS),
                     p("HLP-01", "Round Capsule Lift", "Capsule Lift", "photo-1565417814737-6b4097de8a3a", ["Car cover: Painted steel in your colour", "Viewing wall: Laminated safety glass", "Ceiling: Round light with downlights", "Handrail: Stainless steel tube", "Floor: PVC"], "yes"),
                     p("HLP-02", "Square Capsule Lift", "Capsule Lift", "photo-1566096650255-98ba2641071e", ["Car cover: Painted steel with decorative lighting", "Viewing wall: Laminated safety glass", "Ceiling: Mirror steel with acrylic light", "Handrail: Stainless steel tube", "Floor: PVC"]),
-                    p("HLH-01", "Hospital Lift", "Hospital Lift", "hospital", ["Capacity: 800 to 5000 kg", "Speed: 1.0 to 2.5 m/s", "Motor: Gearless or geared", "Door opening: 800 to 2200 mm"], "yes"),
-                    p("HLG-01", "Cargo Lift", "Cargo Lift", "cargo", ["Capacity: 800 to 5000 kg", "Speed: 0.5 to 2.5 m/s", "Motor: Gearless or geared", "Door opening: 800 to 2200 mm"], "yes"),
+                    p("HLH-01", "Hospital Lift", "Hospital Lift", "hospital", ["Capacity: 800 to 5000 kg", "Speed: 1.0 to 2.5 m/s", "Motor: Gearless or geared", "Door opening: 800 to 2200 mm"], "yes", "silver", "hospital"),
+                    p("HLG-01", "Cargo Lift", "Cargo Lift", "cargo", ["Capacity: 800 to 5000 kg", "Speed: 0.5 to 2.5 m/s", "Motor: Gearless or geared", "Door opening: 800 to 2200 mm"], "yes", "silver", "cargo"),
                     p("HLR-01", "Home Lift", "Home & Parking Lift", "photo-1774801890542-c875dab300ea", ["Capacity: 3 to 6 persons", "Speed: 0.3 to 0.5 m/s", "Floors: 2 to 5", "Door: Automatic or manual"], "yes"),
                     p("HLV-01", "Car Parking Lift", "Home & Parking Lift", "photo-1792010025623-8ea70c1bfaf9", ["Capacity: 2500 to 5000 kg", "Speed: 0.25 to 0.5 m/s", "Floors: Up to 8", "Door: Wide automatic door"]),
                     p("HLCL-001", "Grid Light Ceiling", "Ceiling", "ceiling-01", ["Design: Six light panels with side downlights", "Frame: Mirror stainless steel"]),
@@ -107,14 +111,16 @@ export default {
                     p("HLM-01", "Gearless Traction Machine", "Traction Machine", "machine", ["Type: Gearless, permanent magnet", "Use: Lifts with or without a machine room", "Benefit: Quiet running and low power use"]),
                 ],
                 [
-                    it("code", "Model number", "text", "For example HLC-02."),
+                    it("code", "Model number", "text", "For example HL-02."),
                     it("name", "Name"),
                     it("category", "Category", "text", "Write it exactly as in the category list above."),
                     it("image", "Picture", "image"),
-                    it("doorImage", "Door picture (optional)", "image", "Small picture in the corner of the main one; it opens large when tapped."),
+                    it("cornerImage", "Whole cabin picture (optional)", "image", "For the sliding catalogue on the Home page: the cabin seen from its corner, on a transparent or white background. When empty, the main picture is shown alone."),
+                    it("insideImage", "Inside view picture (optional)", "image", "For the sliding catalogue: looking straight into the cabin."),
+                    it("doorImage", "Door picture (optional)", "image", "The closed door from the front."),
                     it("description", "Short description (optional)", "textarea"),
                     it("specs", "Information on the card", "textarea", "One per line, like this: Capacity: 800 to 5000 kg"),
-                    it("featured", "Show on Home page", "toggle", "Adds it to the 'Our Lift Range' section."),
+                    it("featured", "Show on Home page", "toggle", "Adds it to the 'Our Catalogue' section."),
                     it("visible", "Show on website", "toggle", "Turn off to hide it without deleting."),
                     it("details", "Full description (only for the details page)", "textarea", "Each new line becomes a new paragraph."),
                     it("features", "Key features (only for the details page)", "textarea", "One point per line."),

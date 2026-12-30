@@ -1,10 +1,10 @@
-import { Link } from "react-router";
 import CompletedProjects from "./CompletedProjects";
 import PageHero from "../../Shared/PageHero";
 import CTABanner from "../../Shared/CTABanner";
 import SectionHeading from "../../Shared/SectionHeading";
 import Reveal from "../../Shared/Reveal";
 import Icon from "../../Shared/Icon";
+import InquireLink from "../../Shared/InquireLink";
 import usePageTitle from "../../../hooks/usePageTitle";
 import { useContent } from "../../../content/ContentProvider";
 import { arr, lines, isOn } from "../../../lib/content";
@@ -65,12 +65,12 @@ const Projects = () => {
                                                 </li>
                                             ))}
                                         </ul>
-                                        <Link
-                                            to={`/contact?product=${encodeURIComponent(sector.name ?? "")}`}
+                                        <InquireLink
+                                            about={sector.name ?? ""}
                                             className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-teal-300 transition hover:text-amber-400"
                                         >
-                                            {c("projects.sectors.quoteLabel")} <Icon name="arrow" className="h-4 w-4" />
-                                        </Link>
+                                            <Icon name="whatsapp" className="h-4 w-4" /> {c("projects.sectors.quoteLabel")}
+                                        </InquireLink>
                                     </div>
                                 </article>
                             </Reveal>

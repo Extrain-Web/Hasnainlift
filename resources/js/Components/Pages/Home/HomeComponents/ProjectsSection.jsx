@@ -5,15 +5,20 @@ import Icon from "../../../Shared/Icon";
 import { useContent } from "../../../../content/ContentProvider";
 import { arr, num } from "../../../../lib/content";
 
-const ProjectsSection = () => {
+// asProjects = shown in place of "Our Projects" until the first finished project is added
+const ProjectsSection = ({ asProjects = false }) => {
     const { c } = useContent();
     const count = num(c("home.sectors.count")) || 4;
     const featured = arr(c("sectors.items")).slice(0, count);
     if (featured.length === 0) return null;
     return (
-        <section className="bg-white py-20 lg:py-24">
+        <section className={`${asProjects ? "bg-paper" : "bg-white"} py-20 lg:py-24`}>
             <div className="mx-auto w-full max-w-site px-5 sm:px-10 lg:px-16 xl:px-24">
-                <ClassicHeading title={c("home.sectors.title")} subtitle={c("home.sectors.subtitle")} />
+                <ClassicHeading
+                    eyebrow={asProjects ? c("home.projects.eyebrow") : ""}
+                    title={c(asProjects ? "home.projects.title" : "home.sectors.title")}
+                    subtitle={c(asProjects ? "home.projects.emptySubtitle" : "home.sectors.subtitle")}
+                />
                 <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
                     {featured.map((sector, index) => (
                         <Reveal key={index} delay={index * 80} className="h-full">

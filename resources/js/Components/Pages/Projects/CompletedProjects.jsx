@@ -22,9 +22,9 @@ const CompletedProjects = ({ home = false }) => {
     if (projects.length === 0) return null;
 
     return (
-        <section className={`py-20 lg:py-24 ${home ? "bg-white" : ""}`}>
+        <section className={`py-20 lg:py-24 ${home ? "bg-paper" : ""}`}>
             <div className="mx-auto w-full max-w-site px-5 sm:px-10 lg:px-16 xl:px-24">
-                <Heading title={c(`${from}.title`)} subtitle={c(`${from}.subtitle`)} />
+                <Heading eyebrow={home ? c("home.projects.eyebrow") : undefined} title={c(`${from}.title`)} subtitle={c(`${from}.subtitle`)} />
                 <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {projects.map((project, index) => (
                         <Reveal key={index} delay={(index % 3) * 100} className="h-full">

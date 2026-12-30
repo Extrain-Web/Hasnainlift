@@ -3,6 +3,7 @@ import Hero from "./HomeComponents/Hero";
 import FloorNav from "./HomeComponents/FloorNav";
 import ExperienceElevation from "./HomeComponents/ExperienceElevation";
 import AboutSection from "./HomeComponents/AboutSection";
+import ServicesSection from "./HomeComponents/ServicesSection";
 import Collection from "./HomeComponents/Collection";
 import FAQ from "./HomeComponents/FAQ";
 import TrustedBy from "./HomeComponents/TrustedBy";
@@ -20,7 +21,7 @@ import usePageTitle from "../../../hooks/usePageTitle";
 // Every home section the admin can place, by its id in Home > Page Layout & Order
 const HomeProjects = () => {
     const { c } = useContent();
-    return completedProjects(c).length ? <CompletedProjects home /> : <ProjectsSection />;
+    return completedProjects(c).length ? <CompletedProjects home /> : <ProjectsSection asProjects />;
 };
 
 const sectionComponents = {
@@ -28,6 +29,7 @@ const sectionComponents = {
     plan: ExperienceElevation,
     about: AboutSection,
     range: Collection,
+    services: ServicesSection,
     projects: HomeProjects,
     faq: FAQ,
     strip: TrustedBy,
@@ -43,6 +45,7 @@ const showKeys = {
     plan: "home.plan.show",
     about: "home.about.show",
     range: "home.range.show",
+    services: "home.services.show",
     projects: "home.projects.show",
     faq: "home.faq.show",
     strip: "home.strip.show",

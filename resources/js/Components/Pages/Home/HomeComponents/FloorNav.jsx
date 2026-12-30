@@ -40,7 +40,7 @@ const FloorNav = ({ floors }) => {
     const activeId = floors[activeIndex].id;
 
     return (
-        <nav aria-label="Page sections" className="fixed top-1/2 right-4 z-40 hidden -translate-y-1/2 border border-line bg-white xl:block">
+        <nav aria-label="Page sections" className="fixed top-1/2 right-4 z-40 hidden -translate-y-1/2 border border-line bg-white 2xl:block">
             {floors.map((floor) => {
                 const isActive = floor.id === activeId;
                 return (

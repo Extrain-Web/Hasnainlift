@@ -13,7 +13,8 @@ export default {
                 "Sections (top to bottom)",
                 [
                     { section: "hero", show: "yes", floorName: "Home" },
-                    { section: "range", show: "yes", floorName: "Our Lifts" },
+                    { section: "range", show: "yes", floorName: "Our Catalogue" },
+                    { section: "services", show: "yes", floorName: "Our Services" },
                     { section: "projects", show: "yes", floorName: "Our Projects" },
                     { section: "partners", show: "yes", floorName: "Global Partners" },
                     { section: "plan", show: "yes", floorName: "Customize Your Elevator" },
@@ -29,7 +30,8 @@ export default {
                         { value: "hero", label: "Hero (top banner)" },
                         { value: "plan", label: "Customize Your Elevator (enquiry form)" },
                         { value: "about", label: "About Section" },
-                        { value: "range", label: "Our Lift Range (products)" },
+                        { value: "range", label: "Our Catalogue (products)" },
+                        { value: "services", label: "Our Services" },
                         { value: "projects", label: "Our Completed Projects" },
                         { value: "faq", label: "Frequently Asked Questions" },
                         { value: "strip", label: "'Every kind of building' strip" },
@@ -185,12 +187,22 @@ export default {
             text("home.about.buttonLabel", "Button label", "Explore More"),
             url("home.about.buttonLink", "Button link", "/about"),
         ]),
-        section("range", "Our Lift Range (products)", [
-            ...headingFields("home.range", "Our Lift Range", "Every design shown with its cabin, door and details."),
+        section("range", "Our Catalogue (products)", [
+            text("home.range.eyebrow", "Small line above the heading", "Cabins and Doors"),
+            ...headingFields("home.range", "Our Catalogue", "Every design with its full cabin, inside view and door."),
+            text("home.range.cornerLabel", "Name of the whole cabin picture (shown when enlarged)", "Full Cabin"),
+            text("home.range.insideLabel", "Name of the inside picture", "Inside View"),
+            text("home.range.doorLabel", "Name of the door picture", "Door View"),
             text("home.range.buttonLabel", "Button under the products", "View Full Catalogue"),
         ]),
-        section("projects", "Our Completed Projects", [
-            ...headingFields("home.projects", "Our Completed Projects", "Lifts we have installed and handed over."),
+        section("services", "Our Services", [
+            text("home.services.eyebrow", "Small line above the heading", "What We Do"),
+            ...headingFields("home.services", "Our Services", "From the first site visit to yearly maintenance, one team looks after your lift."),
+        ]),
+        section("projects", "Our Projects", [
+            text("home.projects.eyebrow", "Small line above the heading", "Our Work"),
+            ...headingFields("home.projects", "Our Projects", "Lifts we have installed and handed over."),
+            text("home.projects.emptySubtitle", "Text under the heading while no project is added", "The kinds of buildings we supply and install lifts for."),
             text("home.projects.count", "How many projects to show", "6", "A number. The projects come from Projects > Completed Projects. Until one is added there, the building cards (Where We Serve) are shown instead."),
             text("home.projects.buttonLabel", "Button under the projects", "View All Projects"),
         ]),
@@ -264,6 +276,7 @@ export default {
             text("home.sectors.count", "How many cards to show", "4", "A number. The cards come from Projects > Sectors list (first ones)."),
         ]),
         section("partners", "Our Global Partners", [
+            text("home.partners.eyebrow", "Small line above the heading", "Who We Work With"),
             ...headingFields("home.partners", "Our Global Partners", "The international companies we work with."),
             list(
                 "home.partners.items",

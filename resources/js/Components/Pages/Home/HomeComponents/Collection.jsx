@@ -1,7 +1,6 @@
 import { Link } from "react-router";
-import Reveal from "../../../Shared/Reveal";
 import ClassicHeading from "../../../Shared/ClassicHeading";
-import ProductCard from "../../../Shared/ProductCard";
+import CatalogueSlider from "../../../Shared/CatalogueSlider";
 import Icon from "../../../Shared/Icon";
 import { useContent } from "../../../../content/ContentProvider";
 import { isYes } from "../../../../lib/content";
@@ -17,17 +16,13 @@ const Collection = () => {
 
     return (
         <section className="bg-paper py-20 lg:py-24">
-            <div className="mx-auto w-full max-w-[1640px] px-5 sm:px-10 lg:px-16 xl:px-20">
-                <ClassicHeading title={c("home.range.title")} subtitle={c("home.range.subtitle")} />
-                <div className="mt-12 grid gap-6 xl:grid-cols-2 xl:gap-8">
-                    {products.map((product, index) => (
-                        <Reveal key={product.path} delay={(index % 2) * 80} className="h-full">
-                            <ProductCard product={product} light />
-                        </Reveal>
-                    ))}
+            <div className="mx-auto w-full max-w-site px-5 sm:px-10 lg:px-16">
+                <ClassicHeading eyebrow={c("home.range.eyebrow")} title={c("home.range.title")} subtitle={c("home.range.subtitle")} />
+                <div className="mt-10">
+                    <CatalogueSlider products={products} />
                 </div>
                 {c("home.range.buttonLabel") && (
-                    <div className="mt-12 text-center">
+                    <div className="mt-10 text-center">
                         <Link
                             to="/products"
                             className="inline-flex items-center gap-2 rounded-sm bg-ink px-8 py-3.5 text-base font-medium text-white transition-colors hover:bg-slate-700"

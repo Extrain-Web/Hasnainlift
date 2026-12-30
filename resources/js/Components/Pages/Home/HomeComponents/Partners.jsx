@@ -13,7 +13,7 @@ const Partners = () => {
     return (
         <section className="border-t border-line bg-white py-20 lg:py-24">
             <div className="mx-auto w-full max-w-site px-5 sm:px-10 lg:px-16 xl:px-24">
-                <ClassicHeading title={c("home.partners.title")} subtitle={c("home.partners.subtitle")} />
+                <ClassicHeading eyebrow={c("home.partners.eyebrow")} title={c("home.partners.title")} subtitle={c("home.partners.subtitle")} />
                 <Reveal className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-8 sm:gap-x-12 lg:gap-x-16">
                     {partners.map((partner, index) => {
                         const mark = partner.logo ? (

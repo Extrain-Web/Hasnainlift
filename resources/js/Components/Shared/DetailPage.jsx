@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import CTABanner from "./CTABanner";
 import Icon from "./Icon";
+import InquireLink from "./InquireLink";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import usePageTitle from "../../hooks/usePageTitle";
@@ -16,7 +17,6 @@ const DetailPage = ({ title, badge, icon, summary, images, details, features, sp
     const { c } = useContent();
     usePageTitle(title, summary);
     const [shown, setShown] = useState(0);
-    const inquireLink = `/contact?product=${encodeURIComponent(title)}`;
 
     return (
         <div className="bg-slate-950 pt-28 lg:pt-32">
@@ -59,13 +59,13 @@ const DetailPage = ({ title, badge, icon, summary, images, details, features, sp
                             )}
 
                             <div className="mt-8 flex flex-wrap gap-4">
-                                <Link
-                                    to={inquireLink}
+                                <InquireLink
+                                    about={title}
                                     className="group inline-flex items-center gap-2 rounded-xl bg-amber-500 px-7 py-4 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/30 transition hover:-translate-y-0.5 hover:bg-amber-400"
                                 >
+                                    <Icon name="whatsapp" className="h-5 w-5" />
                                     {labels.inquire}
-                                    <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1" />
-                                </Link>
+                                </InquireLink>
                                 <a
                                     href={c("global.contact.phoneLink")}
                                     className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-7 py-4 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-teal-400 hover:text-teal-300"

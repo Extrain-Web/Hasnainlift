@@ -18,6 +18,8 @@ export default {
         section("contact", "Contact Details", [
             text("global.contact.phone", "Phone (as displayed)", "+0800-7777777"),
             text("global.contact.phoneLink", "Phone link", "tel:+08007777777", "Format: tel:+8801XXXXXXXXX (no spaces)."),
+            text("global.contact.whatsapp", "WhatsApp number for enquiries", "", "For example 01XXXXXXXXX. Every Inquire button opens WhatsApp with this number. While it is empty the buttons open the contact form."),
+            text("global.contact.whatsappMessage", "WhatsApp message (already written for the visitor)", "Hello Hasnain Lift, I want to know about: {product}", "{product} is replaced by the lift name and code."),
             text("global.contact.emergencyPhone", "Emergency phone (as displayed)", "+0800-7777777"),
             text("global.contact.emergencyLink", "Emergency phone link", "tel:+08007777777"),
             text("global.contact.email", "Email", "hasnainlift.bd@gmail.com"),
@@ -59,7 +61,7 @@ export default {
             ),
         ]),
         section("ad", "Advertisement (pop-up)", [
-            toggle("global.ad.show", "Show the advertisement", "yes", "It appears once per visit, and only when an image is uploaded."),
+            toggle("global.ad.show", "Show the advertisement", "no", "It appears once per visit, and only when an image is uploaded."),
             image("global.ad.image", "Advertisement image", "", "Upload a new image any time to replace the old one."),
             url("global.ad.link", "Link when clicked", "", "Optional. A page like /products, a full https:// address or tel:+880..."),
             text("global.ad.title", "Short description", "", "Read aloud to visitors who cannot see the image."),
