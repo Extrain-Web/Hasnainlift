@@ -36,10 +36,12 @@ const Hero = () => {
                 <img
                     src={heroImage}
                     alt={c("home.hero.imageAlt")}
+                    fetchPriority="high"
+                    decoding="async"
                     className={`absolute inset-0 h-full w-full object-cover lg:object-center ${phoneImage ? "hidden lg:block" : (focus[c("home.hero.mobileFocus")] ?? focus.center)}`}
                 />
             )}
-            {phoneImage && <img src={phoneImage} alt={c("home.hero.imageAlt")} className="absolute inset-x-0 top-0 h-[64svh] w-full object-cover object-top lg:hidden" />}
+            {phoneImage && <img src={phoneImage} alt={c("home.hero.imageAlt")} fetchPriority="high" decoding="async" className="absolute inset-x-0 top-0 h-[64svh] w-full object-cover object-top lg:hidden" />}
             <MediaEmbed url={c("home.hero.video")} background poster={heroImage} title={c("home.hero.imageAlt")} />
             {/* Overlays */}
             <div className={`absolute inset-0 ${shades[c("home.hero.shade")] ?? shades.light}`} />

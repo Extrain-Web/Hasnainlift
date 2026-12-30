@@ -1,17 +1,23 @@
-import { useMemo } from "react";
+import { lazy, Suspense, useMemo } from "react";
 import Hero from "./HomeComponents/Hero";
 import FloorNav from "./HomeComponents/FloorNav";
-import ExperienceElevation from "./HomeComponents/ExperienceElevation";
-import AboutSection from "./HomeComponents/AboutSection";
-import ServicesSection from "./HomeComponents/ServicesSection";
-import Collection from "./HomeComponents/Collection";
-import FAQ from "./HomeComponents/FAQ";
-import TrustedBy from "./HomeComponents/TrustedBy";
-import ProjectsSection from "./HomeComponents/ProjectsSection";
-import CompletedProjects from "../Projects/CompletedProjects";
-import Partners from "./HomeComponents/Partners";
-import Reviews from "./HomeComponents/Reviews";
-import Presence from "./HomeComponents/Presence";
+
+/**
+ * Only the hero is part of the first download. Every other section arrives in
+ * its own file, so the page can paint before the map, the slider and the rest
+ * of the artwork have been fetched.
+ */
+const ExperienceElevation = lazy(() => import("./HomeComponents/ExperienceElevation"));
+const AboutSection = lazy(() => import("./HomeComponents/AboutSection"));
+const ServicesSection = lazy(() => import("./HomeComponents/ServicesSection"));
+const Collection = lazy(() => import("./HomeComponents/Collection"));
+const FAQ = lazy(() => import("./HomeComponents/FAQ"));
+const TrustedBy = lazy(() => import("./HomeComponents/TrustedBy"));
+const ProjectsSection = lazy(() => import("./HomeComponents/ProjectsSection"));
+const CompletedProjects = lazy(() => import("../Projects/CompletedProjects"));
+const Partners = lazy(() => import("./HomeComponents/Partners"));
+const Reviews = lazy(() => import("./HomeComponents/Reviews"));
+const Presence = lazy(() => import("./HomeComponents/Presence"));
 import { useContent } from "../../../content/ContentProvider";
 import { defaults } from "../../../content/schema";
 import { arr, isOn } from "../../../lib/content";
@@ -97,7 +103,10 @@ const Home = () => {
                 const Section = sectionComponents[row.id];
                 return (
                     <div key={row.id} id={`home-${row.id}`}>
-                        <Section />
+                        {/* One boundary per section, so a slow one never blanks the others */}
+                        <Suspense fallback={null}>
+                            <Section />
+                        </Suspense>
                     </div>
                 );
             })}

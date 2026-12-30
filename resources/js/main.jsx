@@ -1,4 +1,3 @@
-
 import ReactDOM from "react-dom/client";
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
@@ -6,18 +5,13 @@ import './index.css'
 import { ContentProvider } from "./content/ContentProvider";
 import Root from "./Components/Root/Root";
 import Home from "./Components/Pages/Home/Home";
-import Services from "./Components/Pages/Services/Services";
-import Products from "./Components/Pages/Products/Products";
-import ProductDetails from "./Components/Pages/Products/ProductDetails";
-import ServiceDetails from "./Components/Pages/Services/ServiceDetails";
-import Drawings from "./Components/Pages/Drawings/Drawings";
-import About from "./Components/Pages/About/About";
-import Contact from "./Components/Pages/Contact/Contact";
-import Media from "./Components/Pages/Media/Media";
-import Projects from "./Components/Pages/Projects/Projects";
-import CatchAll from "./Components/Pages/CustomPage/CatchAll";
 
-
+/**
+ * Every route but the home page is fetched on demand, so a first visit only
+ * downloads the landing page. The router shows the previous screen while the
+ * next one arrives, so there is no blank flash.
+ */
+const page = (load) => async () => ({ Component: (await load()).default });
 
 const router = createBrowserRouter([
   {
@@ -30,33 +24,45 @@ const router = createBrowserRouter([
       },
       {
         path: "/services",
-        element: <Services></Services>
+        lazy: page(() => import("./Components/Pages/Services/Services")),
       },
       {
         path: "/products",
-        element:  <Products></Products>
+        lazy: page(() => import("./Components/Pages/Products/Products")),
       },
-      { path: "/drawings", element: <Drawings></Drawings> },
-      { path: "/products/:slug", element: <ProductDetails></ProductDetails> },
-      { path: "/services/:slug", element: <ServiceDetails></ServiceDetails> },
+      {
+        path: "/drawings",
+        lazy: page(() => import("./Components/Pages/Drawings/Drawings")),
+      },
+      {
+        path: "/products/:slug",
+        lazy: page(() => import("./Components/Pages/Products/ProductDetails")),
+      },
+      {
+        path: "/services/:slug",
+        lazy: page(() => import("./Components/Pages/Services/ServiceDetails")),
+      },
       {
         path: "/projects",
-        element:  <Projects></Projects>
+        lazy: page(() => import("./Components/Pages/Projects/Projects")),
       },
       {
         path: "/about",
-        element:  <About></About>
+        lazy: page(() => import("./Components/Pages/About/About")),
       },
       {
         path: "/contact",
-        element:  <Contact></Contact>
+        lazy: page(() => import("./Components/Pages/Contact/Contact")),
       },
       {
         path: "/media",
-        element:  <Media></Media>
+        lazy: page(() => import("./Components/Pages/Media/Media")),
       },
       // Custom pages created in the admin (or the 404 page when nothing matches)
-      { path: "*", element: <CatchAll></CatchAll> },
+      {
+        path: "*",
+        lazy: page(() => import("./Components/Pages/CustomPage/CatchAll")),
+      },
     ]
   },
   {
