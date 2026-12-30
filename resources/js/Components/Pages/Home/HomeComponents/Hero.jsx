@@ -32,16 +32,34 @@ const Hero = () => {
     return (
         <section className="relative flex min-h-screen items-center overflow-hidden bg-slate-950">
             {/* Background image (and optional video on top of it) */}
-            {heroImage && (
-                <img
-                    src={heroImage}
-                    alt={c("home.hero.imageAlt")}
-                    fetchPriority="high"
-                    decoding="async"
-                    className={`absolute inset-0 h-full w-full object-cover lg:object-center ${phoneImage ? "hidden lg:block" : (focus[c("home.hero.mobileFocus")] ?? focus.center)}`}
-                />
+            {heroImage && phoneImage ? (
+                /* Two pictures, one screen each. They used to be two <img> tags with
+                   "hidden lg:block" and "lg:hidden": CSS hides one of them, but the
+                   browser still downloads both. Inside a <picture> only the matching
+                   source is fetched, so a phone no longer pays for the wide photo,
+                   nor a desktop for the tall one. The classes below are the two old
+                   ones merged: phone values plain, desktop values behind lg:. */
+                <picture>
+                    <source media="(min-width: 1024px)" srcSet={heroImage} />
+                    <img
+                        src={phoneImage}
+                        alt={c("home.hero.imageAlt")}
+                        fetchPriority="high"
+                        decoding="async"
+                        className="absolute inset-x-0 top-0 h-[64svh] w-full object-cover object-top lg:inset-0 lg:h-full lg:object-center"
+                    />
+                </picture>
+            ) : (
+                heroImage && (
+                    <img
+                        src={heroImage}
+                        alt={c("home.hero.imageAlt")}
+                        fetchPriority="high"
+                        decoding="async"
+                        className={`absolute inset-0 h-full w-full object-cover lg:object-center ${focus[c("home.hero.mobileFocus")] ?? focus.center}`}
+                    />
+                )
             )}
-            {phoneImage && <img src={phoneImage} alt={c("home.hero.imageAlt")} fetchPriority="high" decoding="async" className="absolute inset-x-0 top-0 h-[64svh] w-full object-cover object-top lg:hidden" />}
             <MediaEmbed url={c("home.hero.video")} background poster={heroImage} title={c("home.hero.imageAlt")} />
             {/* Overlays */}
             <div className={`absolute inset-0 ${shades[c("home.hero.shade")] ?? shades.light}`} />
