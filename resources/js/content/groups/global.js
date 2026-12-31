@@ -34,7 +34,7 @@ export default {
                     { name: "Facebook", icon: "facebook", url: "https://www.facebook.com/share/1PXDcmPkeQ/", show: "yes" },
                     { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/md-hassan-8178b944b", show: "yes" },
                     { name: "YouTube", icon: "youtube", url: "#", show: "yes" },
-                    { name: "Instagram", icon: "instagram", url: "#", show: "yes" },
+                    { name: "Instagram", icon: "instagram", url: "https://www.instagram.com/hasnainlift", show: "yes" },
                     { name: "WhatsApp", icon: "whatsapp", url: "https://wa.me/8801851988101", show: "yes" },
                     { name: "TikTok", icon: "tiktok", url: "", show: "yes" },
                     { name: "X (Twitter)", icon: "twitterx", url: "", show: "yes" },
