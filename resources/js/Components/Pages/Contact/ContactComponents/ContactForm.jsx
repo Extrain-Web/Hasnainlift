@@ -5,6 +5,7 @@ import Icon from "../../../Shared/Icon";
 import { useContent } from "../../../../content/ContentProvider";
 import { arr, isOn } from "../../../../lib/content";
 import { socialLinks } from "../../../../lib/pages";
+import SocialLinks from "../../../Shared/SocialLinks";
 import submitInquiry from "../../../../lib/submitInquiry";
 
 // Option lists are admin-editable lists of { name }
@@ -32,7 +33,7 @@ const ContactForm = () => {
     const inquiryTypes = options(c("contact.form.inquiryTypes"));
     const buildingTypes = options(c("contact.form.buildingTypes"));
     const hours = arr(c("contact.map.hours"));
-    const socials = socialLinks(c).map((item) => ({ label: item.name, icon: item.icon, href: item.url }));
+    const socials = socialLinks(c);
     const showForm = isOn(c("contact.form.show"));
     const showSide = isOn(c("contact.map.show"));
     const showMap = showSide && isOn(c("contact.map.showMap"));
@@ -261,17 +262,8 @@ const ContactForm = () => {
                         <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-teal-600/20 to-slate-900 p-6">
                             <h3 className="text-lg font-semibold text-white">{c("contact.map.followTitle")}</h3>
                             <p className="mt-1 text-sm text-slate-400">{c("contact.map.followText")}</p>
-                            <div className="mt-4 flex gap-3">
-                                {socials.map((item) => (
-                                    <a
-                                        key={item.label}
-                                        href={item.href}
-                                        aria-label={item.label}
-                                        className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-slate-300 transition duration-300 hover:-translate-y-1 hover:border-amber-400 hover:bg-amber-500 hover:text-slate-950"
-                                    >
-                                        <Icon name={item.icon} />
-                                    </a>
-                                ))}
+                            <div className="mt-5">
+                                <SocialLinks items={socials} />
                             </div>
                         </div>
                     </Reveal>

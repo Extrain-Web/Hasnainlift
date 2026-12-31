@@ -51,8 +51,8 @@ export default {
             ),
         ]),
         section("hero", "Hero (top banner)", [
-            image("home.hero.image", "Background image", "/images/hero/golden-lift.webp", "Wide photo. The text is on the left, so the lift should be on the right side."),
-            image("home.hero.mobileImage", "Background image on phones (optional)", "/images/hero/golden-lift-phone.webp", "Upright photo. Leave empty to use the image above."),
+            image("home.hero.image", "Background image", "/images/hero/golden-lift.webp?v=2", "Wide photo. The text is on the left, so the lift should be on the right side."),
+            image("home.hero.mobileImage", "Background image on phones (optional)", "/images/hero/golden-lift-phone.webp?v=2", "Upright photo. Leave empty to use the image above."),
             select("home.hero.shade", "Photo brightness", [
                 { value: "light", label: "Bright (photo clearly visible)" },
                 { value: "medium", label: "Medium" },

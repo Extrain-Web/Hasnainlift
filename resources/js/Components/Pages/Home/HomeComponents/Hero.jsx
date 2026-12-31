@@ -69,7 +69,7 @@ const Hero = () => {
             <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-slate-950 to-transparent" />
 
             {/* Content */}
-            <div className="relative mx-auto w-full max-w-site px-5 pt-[46svh] pb-16 sm:px-10 lg:pt-32 lg:pb-20 lg:px-16 xl:px-24">
+            <div className="relative mx-auto w-full max-w-site px-5 pt-[51svh] pb-16 sm:px-10 lg:pt-32 lg:pb-20 lg:px-16 xl:px-24">
                 <div className="mx-auto flex max-w-2xl flex-col items-center text-center lg:mx-0 lg:items-start lg:text-left">
                     {c("home.hero.badge") && <p className="text-base font-medium text-amber-300">{c("home.hero.badge")}</p>}
 

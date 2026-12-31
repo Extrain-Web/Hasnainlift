@@ -3,7 +3,7 @@ import { showToggle, img, text, list, it, itList, section, heroSection, seoSecti
 const P_HELP = "Products marked 'Show on Home page' also appear in the Home page 'Our Catalogue' section.";
 
 // Browsers keep /images for a week: raise the number after replacing pictures that keep their name
-const V = "?v=2";
+const V = "?v=3";
 
 // specs: "Label: value" lines, shown on the card
 const p = (code, name, category, picture, specs, featured = "no", door = "", views = "") => ({
@@ -92,7 +92,7 @@ export default {
                     p("HLP-02", "Square Capsule Lift", "Capsule Lift", "photo-1566096650255-98ba2641071e", ["Car cover: Painted steel with decorative lighting", "Viewing wall: Laminated safety glass", "Ceiling: Mirror steel with acrylic light", "Handrail: Stainless steel tube", "Floor: PVC"]),
                     p("HLH-01", "Hospital Lift", "Hospital Lift", "hospital", ["Capacity: 800 to 5000 kg", "Speed: 1.0 to 2.5 m/s", "Motor: Gearless or geared", "Door opening: 800 to 2200 mm"], "yes", "silver", "hospital"),
                     p("HLG-01", "Cargo Lift", "Cargo Lift", "cargo", ["Capacity: 800 to 5000 kg", "Speed: 0.5 to 2.5 m/s", "Motor: Gearless or geared", "Door opening: 800 to 2200 mm"], "yes", "silver", "cargo"),
-                    p("HLR-01", "Home Lift", "Home & Parking Lift", "photo-1774801890542-c875dab300ea", ["Capacity: 3 to 6 persons", "Speed: 0.3 to 0.5 m/s", "Floors: 2 to 5", "Door: Automatic or manual"], "yes"),
+                    p("HLR-01", "Home Lift", "Home & Parking Lift", "home-lift", ["Capacity: 3 to 6 persons", "Speed: 0.3 to 0.5 m/s", "Floors: 2 to 5", "Door: Automatic or manual"], "yes"),
                     p("HLV-01", "Car Parking Lift", "Home & Parking Lift", "photo-1792010025623-8ea70c1bfaf9", ["Capacity: 2500 to 5000 kg", "Speed: 0.25 to 0.5 m/s", "Floors: Up to 8", "Door: Wide automatic door"]),
                     p("HLCL-001", "Grid Light Ceiling", "Ceiling", "ceiling-01", ["Design: Six light panels with side downlights", "Frame: Mirror stainless steel"]),
                     p("HLCL-002", "Diamond Light Ceiling", "Ceiling", "ceiling-02", ["Design: Diamond frame light panel with side downlights", "Frame: Mirror stainless steel"]),

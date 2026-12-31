@@ -9,10 +9,10 @@ export default {
         section("company", "Company Details", [
             text("global.company.name", "Company name", "Hasnain Lift", "Used in the header, footer, browser tab and form messages."),
             image("global.company.logo", "Company logo (small, for the header)", "/images/brand/logo-mark.svg", "The emblem without text. A PNG or SVG with a transparent background looks best."),
-            image("global.company.logoFull", "Full logo (footer and catalogues)", "/images/brand/logo.svg", "The complete logo with name and slogan. Leave empty to use the small logo there too."),
+            image("global.company.logoFull", "Full logo (footer and catalogues)", "/images/brand/logo.svg?v=2", "The complete logo with name and slogan. Leave empty to use the small logo there too."),
             toggle("global.company.logoWithName", "Show the company name next to the logo", "yes", "Turn off when the logo image already contains the name."),
             text("global.company.tagline", "Brand tagline", "", "Shown in the footer under the logo. The full logo already contains the slogan, so this can stay empty."),
-            text("global.company.logoSubtitle", "Small subtitle under the logo (header)", "Choose Right Rise Bright"),
+            text("global.company.logoSubtitle", "Small subtitle under the logo (header)", "Choose Right Future Bright"),
             text("global.company.fallbackTitle", "Default browser-tab title", "Premium Elevator Solutions in Bangladesh", "Used on the Home page when its SEO title is empty."),
         ]),
         section("contact", "Contact Details", [
@@ -31,11 +31,11 @@ export default {
                 "global.social.items",
                 "Social links",
                 [
-                    { name: "Facebook", icon: "facebook", url: "#", show: "yes" },
+                    { name: "Facebook", icon: "facebook", url: "https://www.facebook.com/share/1PXDcmPkeQ/", show: "yes" },
+                    { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/md-hassan-8178b944b", show: "yes" },
                     { name: "YouTube", icon: "youtube", url: "#", show: "yes" },
-                    { name: "LinkedIn", icon: "linkedin", url: "#", show: "yes" },
+                    { name: "Instagram", icon: "instagram", url: "#", show: "yes" },
                     { name: "WhatsApp", icon: "whatsapp", url: "", show: "yes" },
-                    { name: "Instagram", icon: "instagram", url: "", show: "yes" },
                     { name: "TikTok", icon: "tiktok", url: "", show: "yes" },
                     { name: "X (Twitter)", icon: "twitterx", url: "", show: "yes" },
                     { name: "Telegram", icon: "telegram", url: "", show: "yes" },
@@ -120,7 +120,7 @@ export default {
             text("global.footer.copyright", "Copyright text", "All rights reserved.", "The year and company name are added automatically."),
             text("global.footer.developedBy", "'Developed by' text", "Developed by"),
             text("global.footer.developerName", "Developer name", "Extrain Web"),
-            url("global.footer.developerLink", "Developer link", "", "Optional. Leave empty for plain text."),
+            url("global.footer.developerLink", "Developer link", "https://www.facebook.com/extrainweb", "Optional. Leave empty for plain text."),
             text("global.footer.topLabel", "Back-to-top label", "Top"),
         ]),
         section("cta", "Default Call-to-Action Banner", [

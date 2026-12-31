@@ -3,6 +3,7 @@ import Reveal from "./Reveal";
 import Icon from "./Icon";
 import SmartLink from "./SmartLink";
 import Logo from "./Logo";
+import SocialLinks from "./SocialLinks";
 import { useContent } from "../../content/ContentProvider";
 import { footerLinks, socialLinks } from "../../lib/pages";
 
@@ -17,7 +18,7 @@ const Footer = () => {
         { icon: "mail", text: c("global.contact.email"), href: `mailto:${c("global.contact.email")}` },
         { icon: "pin", text: c("global.contact.address") },
     ].filter((item) => item.text);
-    const socials = socialLinks(c).map((item) => ({ label: item.name, icon: item.icon, href: item.url }));
+    const socials = socialLinks(c);
     const developer = c("global.footer.developerName");
 
     return (
@@ -79,19 +80,8 @@ const Footer = () => {
                     {/* Social */}
                     <Reveal delay={300}>
                         <h4 className="font-classic text-lg font-semibold text-white">{c("global.footer.socialTitle")}</h4>
-                        <div className="mt-6 flex flex-wrap gap-3">
-                            {socials.map((item) => (
-                                <a
-                                    key={item.label}
-                                    href={item.href}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    aria-label={item.label}
-                                    className="flex h-11 w-11 items-center justify-center rounded-sm border border-white/20 text-slate-300 transition-colors hover:border-amber-400 hover:text-amber-400"
-                                >
-                                    <Icon name={item.icon} className="h-4 w-4" />
-                                </a>
-                            ))}
+                        <div className="mt-6">
+                            <SocialLinks items={socials} />
                         </div>
                     </Reveal>
                 </div>
@@ -105,7 +95,7 @@ const Footer = () => {
                                 <span className="mx-3 text-white/20">|</span>
                                 {c("global.footer.developedBy")}{" "}
                                 {c("global.footer.developerLink") ? (
-                                    <a href={c("global.footer.developerLink")} target="_blank" rel="noreferrer" className="font-semibold text-amber-500">
+                                    <a href={c("global.footer.developerLink")} target="_blank" rel="noreferrer" className="font-semibold text-amber-500 underline-offset-4 transition hover:text-amber-300 hover:underline">
                                         {developer}
                                     </a>
                                 ) : (

@@ -32,7 +32,7 @@ const Logo = ({ subtitle = false, small = false, full = false }) => {
                 <span className="min-w-0 leading-tight">
                     <span className={`block font-extrabold tracking-wide text-white ${small ? "text-sm" : "text-lg"}`}>{name.toUpperCase()}</span>
                     {subtitle && (
-                        <span className="block text-[10px] font-medium tracking-[0.3em] text-amber-400 uppercase">{c("global.company.logoSubtitle")}</span>
+                        <span className="block text-[10px] font-medium tracking-[0.16em] text-amber-400 sm:tracking-[0.3em] uppercase">{c("global.company.logoSubtitle")}</span>
                     )}
                 </span>
             )}
